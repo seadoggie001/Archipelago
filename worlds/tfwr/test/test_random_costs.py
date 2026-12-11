@@ -2,8 +2,8 @@ import os
 
 import Utils
 from BaseClasses import Location
-from Data.Item import ItemNames
-from Data.Crops import Crops
+from ..Data.Item import ItemNames
+from ..model.Crop import Crop
 from .bases import TFWRTestBase
 
 class TestRandomizedCropLogic(TFWRTestBase):
@@ -13,7 +13,6 @@ class TestRandomizedCropLogic(TFWRTestBase):
 
     seed = 49855163501941462640
     # Specify the seed to make crop costs deterministic for testing
-    # CropCosts: Bush [] Carrot ['wood'] Tree ['wood'] Hay [] Dinosaur ['hay'] Pumpkin ['bone'] Sunflower ['wood', 'wood'] Cactus ['pumpkin']
 
     options = {
         "goal": 0,
@@ -24,7 +23,7 @@ class TestRandomizedCropLogic(TFWRTestBase):
 
     def test_costs(self) -> None:
         text = ""
-        crop_cost: Crops
+        crop_cost: Crop
         for crop_cost in self.world.crop_costs:
             text += f"{crop_cost.name} {str(crop_cost.cost)} "
         print(text)
@@ -36,15 +35,15 @@ class TestRandomizedCropLogic(TFWRTestBase):
 
         with self.subTest("Tests that pumpkin requires carrot for tilling and bone for crop cost"):
             self.assertAccessDependency(["Pumpkins"], [[
-                ItemNames.Carrot
+                ItemNames.Carrot.value
             ]], only_check_listed=True)
             self.assertAccessDependency(["Pumpkins"], [[
-                ItemNames.Dinosaurs
+                ItemNames.Trees.value
             ]], only_check_listed=True)
 
         with self.subTest("Tests that Sunflowers requires carrot"):
             self.assertAccessDependency(["Sunflowers"], [[
-                ItemNames.Carrot
+                ItemNames.Carrot.value
                 ]], only_check_listed=True)
 
         with self.subTest("Create visualization"):

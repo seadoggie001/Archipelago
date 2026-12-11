@@ -1,28 +1,17 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
-from .Data.Item import ALL_ITEM_DATA, FILLER_ITEM_DATA, REGULAR_ITEM_DATA, TRAP_ITEM_DATA, ItemNames
+from .model.ItemData import ItemNames
+from .Data.Item import ALL_ITEM_DATA, FILLER_ITEM_DATA, REGULAR_ITEM_DATA, TRAP_ITEM_DATA
 
 if TYPE_CHECKING:
     from .world import TFWRWorld
 
+ITEM_NAME_TO_ID: dict[str, int] = {item.name.value: item.id for item in ALL_ITEM_DATA}
 
-@dataclass
-class ItemData:
-    name: str
-    id: int
-    count: int = 1
-    classification: ItemClassification = ItemClassification.progression
-    secondary_count: int = 0
-    secondary_classification: ItemClassification = ItemClassification.filler
-
-
-ITEM_NAME_TO_ID: dict[str, int] = {item.name: item.id for item in ALL_ITEM_DATA}
-
-DEFAULT_ITEM_CLASSIFICATIONS: dict[str, ItemClassification] = {item.name: item.classification for item in ALL_ITEM_DATA}
+DEFAULT_ITEM_CLASSIFICATIONS: dict[str, ItemClassification] = {item.name.value: item.classification for item in ALL_ITEM_DATA}
 
 
 class TFWRItem(Item):
@@ -33,7 +22,7 @@ def get_random_filler_item_name(world: TFWRWorld) -> str:
     # if the random number is under the percentage
     if world.random.randint(0, 99) < world.options.trap_percentage:
         # it's a trap
-        return world.random.choice(TRAP_ITEM_DATA).name
+        return world.random.choice(TRAP_ITEM_DATA).name.value
 
     # Get a random filler item's name
     name = world.random.choice([item for item in world.filler_item_pool])
@@ -59,7 +48,7 @@ def create_item_with_correct_classification(world: TFWRWorld, name: str,
 def create_all_items(world: TFWRWorld) -> None:
 
     if world.options.early_riser:
-        world.multiworld.local_early_items[world.player][ItemNames.Plant] = 1
+        world.multiworld.local_early_items[world.player][ItemNames.Plant.value] = 1
 
     filler_item_pool: dict[str, int | None] = {}
 
@@ -67,11 +56,11 @@ def create_all_items(world: TFWRWorld) -> None:
     # Create every non-filler item
     for item in REGULAR_ITEM_DATA:
         if item.classification == ItemClassification.filler:
-            filler_item_pool[item.name] = item.count
+            filler_item_pool[item.name.value] = item.count
         else:
             # for each copy needed
             for i in range(0, item.count):
-                item_pool.append(create_item_with_correct_classification(world, item.name, item.classification))
+                item_pool.append(create_item_with_correct_classification(world, item.name.value, item.classification))
 
         # if there is no secondary count, continue
         if item.secondary_count <= 0:
@@ -79,16 +68,16 @@ def create_all_items(world: TFWRWorld) -> None:
 
         # If the secondary type is a filler
         if item.secondary_classification == ItemClassification.filler:
-            filler_item_pool[item.name] = item.secondary_count
+            filler_item_pool[item.name.value] = item.secondary_count
         else:
             # for each secondary copy
             for i in range(0, item.secondary_count):
                item_pool.append(
-                   create_item_with_correct_classification(world, item.name, item.secondary_classification))
+                   create_item_with_correct_classification(world, item.name.value, item.secondary_classification))
 
     # Include all filler items as special, unlimited filler
     for item in FILLER_ITEM_DATA:
-        filler_item_pool[item.name] = None
+        filler_item_pool[item.name.value] = None
 
     # Use the filler pool to help create items
     world.filler_item_pool = filler_item_pool

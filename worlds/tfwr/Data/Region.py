@@ -1,45 +1,8 @@
-from dataclasses import dataclass
-
-from .Resources import Resources
-from .Rules import RuleNames, Requirement
+from ..model.RegionData import RegionData, RegionNames
+from ..model.Requirement import Requirement
+from .ResourceNames import ResourceNames
+from .RuleNames import RuleNames
 from .Item import ItemNames
-
-
-class RegionNames:
-    Start = "Start"
-    Crop = "Crop"
-    Flip = "Flip"
-    Hay = "Hay"
-    Wood = "Wood"
-    Carrot = "Carrot"
-    Sunflower = "Sunflower"
-    Cactus = "Cactus"
-    WeirdSubstance = "WeirdSubstance"
-    Maze = "Maze"
-    Pumpkins = "Pumpkins"
-    Drones = "Drones"
-    Dinos = "Dinos"
-    Grass = "GrassSanity"
-    Regions: list[str] = [Start, Crop, Flip, Hay, Wood, Carrot, Sunflower, Cactus, WeirdSubstance, Maze, Pumpkins,
-                          Drones, Dinos, Grass]
-
-
-@dataclass
-class RegionData:
-    name: str
-    parent: str | None = None
-    requirements: list[str | Requirement] | None = None
-    '''A list of ItemNames, RuleNames, or Requirement objects'''
-
-    resource: str | None = None
-    '''Resource produced by this region'''
-
-    entrance_name: str = ""
-
-    def __post_init__(self):
-        if self.parent is not None:
-            self.entrance_name = f"{self.parent} -> {self.name}"
-
 
 # This list must be sorted like a hierarchy: Dependent regions come after their parents
 ALL_REGION_DATA: list[RegionData] = [
@@ -58,13 +21,13 @@ ALL_REGION_DATA: list[RegionData] = [
     RegionData(
         name=RegionNames.Hay,
         parent=RegionNames.Start,
-        resource=Resources.Hay,
+        resource=ResourceNames.Hay,
     ),
     RegionData(
         name=RegionNames.Wood,
         parent=RegionNames.Crop,
         requirements=[ItemNames.Plant],
-        resource=Resources.Wood,
+        resource=ResourceNames.Wood,
     ),
     RegionData(
         name=RegionNames.Carrot,
@@ -73,7 +36,7 @@ ALL_REGION_DATA: list[RegionData] = [
             ItemNames.Carrot,
             RuleNames.CanTill,
         ],
-        resource=Resources.Carrot,
+        resource=ResourceNames.Carrot,
     ),
     RegionData(
         name=RegionNames.WeirdSubstance,
@@ -104,7 +67,7 @@ ALL_REGION_DATA: list[RegionData] = [
             ItemNames.Operators,
             RuleNames.CanTill,
         ],
-        resource=Resources.Power,
+        resource=ResourceNames.Power,
     ),
     RegionData(
         name=RegionNames.Pumpkins,
@@ -116,7 +79,7 @@ ALL_REGION_DATA: list[RegionData] = [
             ItemNames.Variables,
             RuleNames.CanTill,
         ],
-        resource=Resources.Pumpkin,
+        resource=ResourceNames.Pumpkin,
     ),
     RegionData(
         name=RegionNames.Cactus,
@@ -128,7 +91,7 @@ ALL_REGION_DATA: list[RegionData] = [
             ItemNames.Variables,
             RuleNames.CanTill,
         ],
-        resource=Resources.Cactus,
+        resource=ResourceNames.Cactus,
     ),
     RegionData(
         name=RegionNames.Drones,
@@ -145,10 +108,78 @@ ALL_REGION_DATA: list[RegionData] = [
             ItemNames.Dinosaurs,
             Requirement(ItemNames.Expand, 2),
         ],
-        resource=Resources.Bone,
+        resource=ResourceNames.Bone,
     ),
     RegionData(
         name=RegionNames.Grass,
         parent=RegionNames.Start,
+    ),
+    RegionData(
+        name=RegionNames.UnlockShop,
+        parent=RegionNames.Start,
+    ),
+    RegionData(
+        name=RegionNames.Bamboo,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Bamboo,
+    ),
+    RegionData(
+        name=RegionNames.Rice,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Rice,
+    ),
+    RegionData(
+        name=RegionNames.Dynamite,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Dynamite,
+    ),
+    RegionData(
+        name=RegionNames.Coal,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Coal,
+    ),
+    RegionData(
+        name=RegionNames.Iron,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Iron,
+    ),
+    RegionData(
+        name=RegionNames.Quartz,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Quartz,
+    ),
+    RegionData(
+        name=RegionNames.Block,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Block,
+    ),
+    RegionData(
+        name=RegionNames.Mushroom,
+        parent=RegionNames.Crop,
+        requirements=[
+
+        ],
+        resource=ResourceNames.Mushroom,
     )
 ]

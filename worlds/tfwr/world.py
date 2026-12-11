@@ -2,12 +2,15 @@ from collections.abc import Mapping
 from typing import Any
 
 import copy
+
 # Imports of base Archipelago modules must be absolute.
 from worlds.AutoWorld import World
 
 from . import items, locations, options, regions, rules, web_world
-from .Data.Crops import ALL_CROPS, Crops
+from .Data.Crops import ALL_CROPS
 from .Data.Region import RegionNames
+from .Data.ResourceNames import ResourceNames
+from .model.Crop import Crop
 
 
 class TFWRWorld(World):
@@ -20,8 +23,7 @@ class TFWRWorld(World):
     web = web_world.TFWRWebWorld()
 
     options_dataclass = options.TFWROptions
-    # Something about mutability causes an error in PyLance
-    options: options.TFWROptions  # type: ignore
+    options: options.TFWROptions
 
     location_name_to_id = locations.LOCATION_NAME_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID
@@ -30,7 +32,7 @@ class TFWRWorld(World):
 
     def __init__(self, multiworld: Any, player: int):
         super().__init__(multiworld, player)
-        self.crop_costs: list[Crops] = self.randomize_crop_cost()
+        self.crop_costs: list[Crop] = self.randomize_crop_cost()
         self.filler_item_pool: dict[str, int | None] = {}
 
     def create_regions(self) -> None:
@@ -81,12 +83,12 @@ class TFWRWorld(World):
     def randomize_crop_cost(self):
 
         # The result of any starting crop can be used in a cost
-        allowed_costs: list[str] = [p.result for p in copy.deepcopy(ALL_CROPS) if p.starting_crop and p.starting_crop]
+        allowed_costs: list[ResourceNames] = [p.result for p in copy.deepcopy(ALL_CROPS) if p.starting_crop and p.starting_crop]
 
-        shuffled_crops: list[Crops] = []
+        shuffled_crops: list[Crop] = []
         # Shuffle the order of crops by tier
-        for tier in range(1, 4):
-            temp_crops: list[Crops] = [crop for crop in copy.deepcopy(ALL_CROPS) if crop.tier == tier]
+        for tier in range(0, 5):
+            temp_crops: list[Crop] = [crop for crop in copy.deepcopy(ALL_CROPS) if crop.tier == tier]
             self.random.shuffle(temp_crops)
             shuffled_crops.extend(temp_crops)
 
@@ -106,7 +108,7 @@ class TFWRWorld(World):
                 k = min(min_cost, len(allowed_costs))
 
                 # Randomly select the ingredients
-                chosen_costs: list[str] = self.random.sample(list(allowed_costs), k=k)
+                chosen_costs: list[ResourceNames] = self.random.sample(list(allowed_costs), k=k)
 
                 # Add the crop with the randomized cost to the list
                 crop.cost = chosen_costs

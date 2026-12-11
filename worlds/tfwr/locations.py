@@ -34,7 +34,7 @@ def create_all_locations(world: TFWRWorld) -> None:
 def create_achieve_locations(world: TFWRWorld) -> None:
     # For each region
     regionName: str
-    for regionName in RegionNames.Regions:
+    for regionName in RegionNames:
         region: Region = world.get_region(regionName)
         # Get all locations with a matching region
         locations = get_location_names_with_ids(

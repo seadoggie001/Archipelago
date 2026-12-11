@@ -1,47 +1,28 @@
-import dataclasses
-
-from .Resources import Resources
+from .ResourceNames import ResourceNames
 from .Item import ItemNames
-
-
-class CropNames:
-    Hay = "Hay"
-    Bush = "Bush"
-    Tree = "Tree"
-    Carrot = "Carrot"
-    Pumpkin = "Pumpkin"
-    Sunflower = "Sunflower"
-    Cactus = "Cactus"
-    Dinosaur = "Dinosaur"
-
-
-@dataclasses.dataclass
-class Crops:
-    name: str
-    '''Name (CropName) of the crop'''
-    tier: int
-    '''How many are you expected to obtain? 1=1B 2=100M 3=100K'''
-    cost: list[str]
-    '''The (Resource) that it costs to plant'''
-    result: str | None
-    '''The (Resource) gained by harvesting'''
-    item: str | None = None
-    '''The (ItemName) that unlocks planting this crop'''
-    starting_crop: bool = False
-    '''Should the costs for this not be randomized?'''
-    used_for_cost: bool = True
-    '''Can the results of this crop be used as a cost?'''
-    randomized_cost: bool = True
-    '''Should the costs be randomized?'''
-
+from ..model.Crop import Crop, CropNames
 
 ALL_CROPS = [
-    Crops(CropNames.Hay, 1, [], Resources.Hay, starting_crop=True, randomized_cost=False),
-    Crops(CropNames.Bush, 1, [], Resources.Wood, randomized_cost=False),
-    Crops(CropNames.Tree, 1, [], Resources.Wood, ItemNames.Trees),
-    Crops(CropNames.Carrot, 1, [Resources.Wood, Resources.Hay], Resources.Carrot, ItemNames.Carrot),
-    Crops(CropNames.Pumpkin, 2, [Resources.Carrot], Resources.Pumpkin, ItemNames.Pumpkins),
-    Crops(CropNames.Sunflower, 3, [Resources.Carrot], Resources.Power, ItemNames.Sunflowers, used_for_cost=False),
-    Crops(CropNames.Cactus, 3, [Resources.Pumpkin], Resources.Cactus, ItemNames.Cactus),
-    Crops(CropNames.Dinosaur, 2, [Resources.Cactus], Resources.Bone, ItemNames.Dinosaurs),
+    Crop(CropNames.Hay, 1, [], ResourceNames.Hay, starting_crop=True, randomized_cost=False),
+    Crop(CropNames.Bush, 1, [], ResourceNames.Wood, randomized_cost=False),
+    Crop(CropNames.InfectedBush, 0, [], ResourceNames.Weird_Substance, randomized_cost=False, used_for_cost=False),
+    Crop(CropNames.Tree, 1, [], ResourceNames.Wood, ItemNames.Trees),
+    Crop(CropNames.Carrot, 1, [ResourceNames.Wood, ResourceNames.Hay], ResourceNames.Carrot, ItemNames.Carrot),
+    Crop(CropNames.Pumpkin, 2, [ResourceNames.Carrot], ResourceNames.Pumpkin, ItemNames.Pumpkins),
+    Crop(CropNames.Sunflower, 0, [ResourceNames.Carrot], ResourceNames.Power, ItemNames.Sunflowers,
+         used_for_cost=False),
+    Crop(CropNames.Cactus, 4, [ResourceNames.Pumpkin], ResourceNames.Cactus, ItemNames.Cactus),
+    Crop(CropNames.Dinosaur, 2, [ResourceNames.Cactus], ResourceNames.Bone, ItemNames.Dinosaurs),
+    Crop(CropNames.Maze, 2, [ResourceNames.Weird_Substance], ResourceNames.Gold, ItemNames.Mazes, randomized_cost=False,
+         used_for_cost=False),
+
+    # -- DLC -- #
+    Crop(CropNames.Rice, 3, [], ResourceNames.Rice, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Bamboo, 1, [], ResourceNames.Bamboo, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Coal, 4, [], ResourceNames.Coal, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Iron, 4, [], ResourceNames.Iron, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Quartz, 4, [], ResourceNames.Quartz, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Block, 4, [], ResourceNames.Block, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Mushroom, 4, [], ResourceNames.Mushroom, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    Crop(CropNames.Dynamite, 3, [], ResourceNames.Dynamite, randomized_cost=False, used_for_cost=False, is_dlc=True),
 ]

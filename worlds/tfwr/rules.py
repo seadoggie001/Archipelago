@@ -1,13 +1,20 @@
 from __future__ import annotations
 
+from string import digits
 from typing import TYPE_CHECKING
 
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, Rule, True_, HasAny, CanReachLocation, CanReachRegion
+from .Data.Crops import ALL_CROPS
 from .Data.Item import ItemNames
-from .Data.Location import ALL_LOCATION_DATA, LocationData
-from .Data.Region import ALL_REGION_DATA, RegionData, RegionNames
-from .Data.Rules import RuleNames, Requirement
+from .Data.Location import ALL_LOCATION_DATA
+from .Data.Region import ALL_REGION_DATA, RegionNames
+from .Data.ResourceNames import ResourceNames
+from .Data.RuleNames import RuleNames
+from .model.Crop import CropNames, Crop
+from .model.LocationData import LocationData
+from .model.RegionData import RegionData
+from .model.Requirement import Requirement
 from .options import valid_options, Goal
 
 if TYPE_CHECKING:
@@ -70,7 +77,7 @@ def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorl
     loc_rule = parse_requirements(loc.requirements)
     # If the location has a statistic
     if loc.statistic is not None:
-        cost:list[str] | None
+        cost: list[str] | None
         # Get the cost of the crop
         cost = next((p.cost for p in world.crop_costs if p.name.lower() == loc.statistic.key), None)
         # If the crop has a cost
@@ -92,12 +99,16 @@ def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorl
             # print(loc.name + "\t--\t" + loc_rule.resolve(world).explain_str())
         # Lazily fix locations missing loop requirements
         if parse_statistic(loc.statistic.value) > 100:
-            loc_rule &= Has(ItemNames.Loop)
-    elif loc.region == RegionNames.Crop and loc.achievement is not None:
+            loc_rule &= Has(ItemNames.Loop.value)
+    elif loc.region == RegionNames.Crop.value and loc.achievement is not None:
         # get the related crop
         crop = loc.achievement.replace("PLANT_", "").replace("CARROTS", "CARROT").lower()
         # get the crop cost
-        resource_cost: list[str] = next((p.cost for p in world.crop_costs if p.name.lower() == crop))
+        try:
+            resource_cost: list[ResourceNames] = next((p.cost for p in world.crop_costs if p.name.lower() == crop))
+        except Exception as e:
+            print("Failed to locate crop with name of " + crop + " in the crop_costs")
+            raise
         # for each unique item that the crop costs
         for resource in list(dict.fromkeys(resource_cost)):
             # Find the item that unlocks this resource
@@ -105,10 +116,51 @@ def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorl
             if item_name is not None:
                 # Require the related item
                 loc_rule &= Has(item_name)
+    elif loc.region == RegionNames.UnlockShop.value:
+        if loc.unlock is not None and loc.unlock.cost is not None:
+            for cost in loc.unlock.cost:
+                crop_for_resource:Crop|None = next((crop for crop in ALL_CROPS if crop.result is not None and crop.result == cost.name), None)
+                if crop_for_resource is None:
+                    raise ValueError("Unexpected resource without a crop: " + cost.name.value)
+                loc_rule &= rule_from_cost(world, loc_rule, crop_for_resource.name, cost.count)
+        # Get location name without digits
+        name = loc.name.rstrip(digits)
+        # Get only the digits from the location name
+        unlock_num = loc.name.replace(name, "")
+        # Require previous shops to be purchased
+        for i in range(int(unlock_num)):
+            loc_rule &= CanReachLocation(name + str(i))
     return loc_rule
 
 
-def parse_statistic(num:str) -> int:
+def rule_from_cost(world: TFWRWorld, loc_rule:Rule[TFWRWorld], crop:CropNames, count:int) -> Rule[TFWRWorld]:
+    cost: list[str] | None
+    # Get the cost of the crop
+    cost = next((p.cost for p in world.crop_costs if p.name.lower() == crop.value), None)
+    # If the crop has a cost
+    if cost is not None and len(cost) > 1:
+        # Ensure the cost of this location is also in logic.
+        # ie: It's impossible to purchase 1K carrots if you can't get 1K wood
+
+        # For each cost (some items cost multiple items)
+        for item_cost in cost:
+            # Find a matching location where the crop is the cost and the value matches
+            parent_loc = next((p for p in ALL_LOCATION_DATA if
+                               p.statistic is not None
+                               and crop.value == item_cost
+                               and parse_statistic(p.statistic.value) == count),
+                              None)
+            # If a location is found, add the reachability of it to the rule
+            if parent_loc is not None:
+                loc_rule &= CanReachLocation(parent_loc.name)
+        # print(loc.name + "\t--\t" + loc_rule.resolve(world).explain_str())
+    # Lazily fix locations missing loop requirements
+    if count > 100:
+        loc_rule &= Has(ItemNames.Loop.value)
+    return loc_rule
+
+
+def parse_statistic(num: str) -> int:
     if num[-1].isalpha():
         multiplier = num[-1]
         value = int(num[:-1])
@@ -129,7 +181,11 @@ def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld
     # If this region is for a crop (ie: it produces a resource)
     if region.resource is not None:
         # Find the related crop cost
-        crop = next(v for v in world.crop_costs if v.result == region.resource)
+        try:
+            crop = next(v for v in ALL_CROPS if v.result is not None and v.result == region.resource)
+        except Exception as e:
+            print("Failed to find crop for region: " + region.name + " resource: " + region.resource)
+            raise e
 
         def region_for_cost(cost: str) -> str:
             return next(v for v in ALL_REGION_DATA if v.resource == cost).name
@@ -139,19 +195,19 @@ def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld
     return rule
 
 
-def parse_requirements(requirements: list[Requirement | str] | None) -> Rule[TFWRWorld]:
+def parse_requirements(requirements: list[Requirement | str | ItemNames] | None) -> Rule[TFWRWorld]:
     """Converts a list of requirements into OptionBuilder-style rules"""
     rule: Rule[TFWRWorld] = True_()
     if requirements is None:
         return rule
 
     for requirement in requirements:
-        if requirement in RuleNames.Rules:
+        if isinstance(requirement, RuleNames):
             match requirement:
                 case RuleNames.AnyHatItems:
-                    rule &= HasAny(ItemNames.Hats, ItemNames.TopHat)
+                    rule &= HasAny(ItemNames.Hats.value, ItemNames.TopHat.value)
                 case RuleNames.ReallyBigFarm:
-                    rule &= Has(ItemNames.Expand, 9)
+                    rule &= Has(ItemNames.Expand.value, 9)
                 case RuleNames.CropsThatCanProduceWeirdSubstance:
 
                     def find_location_by_id(number):
@@ -161,34 +217,30 @@ def parse_requirements(requirements: list[Requirement | str] | None) -> Rule[TFW
                         raise ValueError("Unexpected Location ID not found in data: " + number)
 
                     rule &= (
-                            Has(ItemNames.Grass, 2)
+                            Has(ItemNames.Grass.value, 2)
                             # Plant Carrots
-                            | (CanReachLocation(find_location_by_id(12002)) & Has(ItemNames.Carrot, 2))
+                            | (CanReachLocation(find_location_by_id(12002)) & Has(ItemNames.Carrot.value, 2))
                             # Plant Trees
                             | CanReachLocation(find_location_by_id(12006))
                             # Plant Carrots
-                            | (CanReachLocation(find_location_by_id(12005)) & Has(ItemNames.Cactus, 2))
+                            | (CanReachLocation(find_location_by_id(12005)) & Has(ItemNames.Cactus.value, 2))
                             # Plant Pumpkins
                             | CanReachLocation(find_location_by_id(12003))
                     )
                 case RuleNames.MaxedOutFarm:
-                    rule &= Has(ItemNames.Expand, 9)
-                    rule &= Has(ItemNames.Drone_Speed, 5)
-                    rule &= Has(ItemNames.Megafarm, 5)
-                    rule &= Has(ItemNames.Functions)
+                    rule &= Has(ItemNames.Expand.value, 9)
+                    rule &= Has(ItemNames.Drone_Speed.value, 5)
+                    rule &= Has(ItemNames.Megafarm.value, 5)
+                    rule &= Has(ItemNames.Functions.value)
                 case RuleNames.CanTill:
-                    rule &= Has(ItemNames.Carrot)
+                    rule &= Has(ItemNames.Carrot.value)
                 case _:
                     # throw some error
                     raise ValueError(
-                        "Great job! You made a string for a rule, but forgot to actually make the rule in rules.py[resolve_rules]")
-        # If it's a string
-        elif isinstance(requirement, str):
-            if requirement in ItemNames.ALL_UPGRADES:
-                rule &= Has(requirement)
-            else:
-                # throw some error
-                raise ValueError("{0} is not contained in RULE.Rules or ItemNames.ALL_UPGRADES".format(requirement))
+                        "Great job! You made a rule, but forgot to actually make the rule in rules.py")
+        # If it's an ItemName
+        elif isinstance(requirement, ItemNames):
+            rule &= Has(requirement.value)
         # If it's a requirement object
         elif isinstance(requirement, Requirement):
             rule &= Has(requirement.name, count=requirement.count)

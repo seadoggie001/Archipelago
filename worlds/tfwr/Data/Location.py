@@ -1,48 +1,56 @@
-import dataclasses
-
+from .Unlock import ALL_UNLOCKS
+from ..model.Requirement import Requirement
+from ..model.LocationData import LocationData, Statistic, TimedStatistic
 from ..Data.Item import ItemNames
 from ..Data.Region import RegionNames
-from ..Data.Rules import RuleNames, Requirement
-from ..Data.Resources import Resources
+from ..Data.RuleNames import RuleNames
+from ..Data.ResourceNames import ResourceNames
 
-
-@dataclasses.dataclass
-class Statistic:
-    key: str
-    value: str
-
-
-@dataclasses.dataclass
-class TimedStatistic:
-    key: str
-    value: str
-    time: str
-
-
-@dataclasses.dataclass
-class LocationData:
-    id: int
-    name: str
-    description: str
-    region: str
-    '''Name of the region'''
-    requirements: list[Requirement | str] | None = None
-    '''List of required items'''
-    achievement: str | None = None
-    '''Internal game achievement name'''
-    statistic: Statistic | None = None
-    '''Statistic used to determine how the location is granted'''
-    timed: TimedStatistic | None = None
-    '''A Statistic that must be completed in a set amount of time'''
-    option: str | None = None
 
 class Options:
-    GrassSanity="Grass Sanity"
+    GrassSanity = "Grass Sanity"
+
+
+class UnlockNames:
+    Plant = "Plant"
+    Loops = "Loops"
+    Hats = "Hats"
+    Speed = "Speed"
+    Grass = "Grass"
+    Expand = "Expand"
+    Carrots = "Carrots"
+    Teleport = "Teleport"
+    Debug = "Debug"
+    Operators = "Operators"
+    Watering = "Watering"
+    Trees = "Trees"
+    Debug2 = "Debug2"
+    Timing = "Timing"
+    Fertilizer = "Fertilizer"
+    Sunflowers = "Sunflowers"
+    Pumpkins = "Pumpkins"
+    Simulation = "Simulation"
+    Lists = "Lists"
+    Functions = "Functions"
+    Mazes = "Mazes"
+    PowerFlip = "PowerFlip"
+    Cactus = "Cactus"
+    Polyculture = "Polyculture"
+    Leaderboard = "Leaderboard"
+    Dictionaries = "Dictionaries"
+    Import = "Import"
+    Utilities = "Utilities"
+    TopHat = "TopHat"
+    Megafarm = "Megafarm"
+    Dinosaurs = "Dinosaurs"
+    Costs = "Costs"
+    TheFarmersRemains = "TheFarmersRemains"
+    AutoUnlock = "AutoUnlock"
 
 
 def add_grass_sanity() -> list[LocationData]:
-    i:int = 23000
-    locs:list[LocationData] = []
+    i: int = 23000
+    locs: list[LocationData] = []
     for x in range(0, 32):
         for y in range(0, 32):
             loc = LocationData(
@@ -56,7 +64,8 @@ def add_grass_sanity() -> list[LocationData]:
             i += 1
     return locs
 
-def add_requirements(loc: LocationData, x:int, y:int) -> LocationData:
+
+def add_requirements(loc: LocationData, x: int, y: int) -> LocationData:
     if x == 0 and y == 0:
         pass
     elif x == 0 and y < 3:
@@ -79,6 +88,44 @@ def add_requirements(loc: LocationData, x:int, y:int) -> LocationData:
         loc.requirements = [Requirement(ItemNames.Expand, 9)]
     return loc
 
+
+def add_all_shops() -> list[LocationData]:
+    loc_id: int = 25000
+    locations: list[LocationData] = []
+    for unlock in ALL_UNLOCKS:
+        locations.append(LocationData(
+            loc_id,
+            name="Unlock Shop: " + unlock.name,
+            description=shop_desc,
+            region=RegionNames.UnlockShop,
+            requirements=[],
+            unlock=unlock,
+        ))
+        loc_id += 1
+    return locations
+
+
+def add_shops(first_id: int, name: str, count: int = 1) -> list[LocationData]:
+    locations: list[LocationData] = []
+    for i in range(count):
+        locations.append(LocationData(
+            first_id + i - 1,
+            name=shop_name(name, i, count),
+            description=shop_desc,
+            region=RegionNames.UnlockShop,
+            requirements=[]
+        ))
+    return locations
+
+
+def shop_name(name: str, i: int, count: int) -> str:
+    name = "Unlock Shop: " + name
+    if count > 1:
+        name = name + " " + str(i + 1)
+    return name
+
+
+shop_desc = "Unlockable item in the upgrade menu"
 
 # Location identifiers start at 10K and are grouped by categories into their own 1K ids. "Categories" are not regions.
 ALL_LOCATION_DATA: list[LocationData] = [
@@ -281,28 +328,28 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Do a flip!",
         achievement="DO_A_FLIP",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "1")
+        statistic=Statistic(ResourceNames.Flips, "1")
     ),
     LocationData(
         11001,
         name="10 Flips",
         description="Flip 10 times",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "10")
+        statistic=Statistic(ResourceNames.Flips, "10")
     ),
     LocationData(
         11002,
         name="Flipping Awesome",
         description="Flip 100 times",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "100"),
+        statistic=Statistic(ResourceNames.Flips, "100"),
     ),
     LocationData(
         11003,
         name="Getting Dizzy",
         description="Flip 1K times",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "1K"),
+        statistic=Statistic(ResourceNames.Flips, "1K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Megafarm, 2),
@@ -314,7 +361,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="All the flips",
         description="Flip 10K times",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "10K"),
+        statistic=Statistic(ResourceNames.Flips, "10K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Megafarm, 4),
@@ -326,7 +373,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Just keep flipping, just keep flipping",
         description="Flip 100K times",
         region=RegionNames.Flip,
-        statistic=Statistic(Resources.Flips, "100K"),
+        statistic=Statistic(ResourceNames.Flips, "100K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Megafarm, 5),
@@ -391,21 +438,21 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Hay",
         description="Farm 10 hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "10"),
+        statistic=Statistic(ResourceNames.Hay, "10"),
     ),
     LocationData(
         13001,
         name="Hay Fever",
         description="Farm 100 hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "100"),
+        statistic=Statistic(ResourceNames.Hay, "100"),
     ),
     LocationData(
         13002,
         name="Hey, Farmer!",
         description="Farm 1K Hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "1K"),
+        statistic=Statistic(ResourceNames.Hay, "1K"),
         requirements=[
             Requirement(ItemNames.Grass, 2),
             ItemNames.Loop,
@@ -416,7 +463,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Cause I have farmed 10K Hay",
         description="Farm 10K hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "10K"),
+        statistic=Statistic(ResourceNames.Hay, "10K"),
         requirements=[
             Requirement(ItemNames.Grass, 3),
             ItemNames.Loop,
@@ -430,7 +477,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Hay Master",
         description="Farm 100K hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "100K"),
+        statistic=Statistic(ResourceNames.Hay, "100K"),
         requirements=[
             Requirement(ItemNames.Grass, 4),
             ItemNames.Loop,
@@ -444,7 +491,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="1M Hay",
         description="Farm 1M hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "1M"),
+        statistic=Statistic(ResourceNames.Hay, "1M"),
         requirements=[
             Requirement(ItemNames.Grass, 6),
             ItemNames.Loop,
@@ -458,7 +505,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Hay",
         description="Farm 10M hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "10M"),
+        statistic=Statistic(ResourceNames.Hay, "10M"),
         requirements=[
             Requirement(ItemNames.Grass, 7),
             ItemNames.Loop,
@@ -472,7 +519,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100M Hay",
         description="Farm 100M hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "100M"),
+        statistic=Statistic(ResourceNames.Hay, "100M"),
         requirements=[
             ItemNames.Functions,
             ItemNames.Loop,
@@ -486,7 +533,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Big Hay Farmer",
         description="Farm 1B hay",
         region=RegionNames.Hay,
-        statistic=Statistic(Resources.Hay, "1B"),
+        statistic=Statistic(ResourceNames.Hay, "1B"),
         requirements=[
             RuleNames.MaxedOutFarm,
             Requirement(ItemNames.Grass, 10),
@@ -499,14 +546,14 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 carrots",
         description="Farm 10 carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "10"),
+        statistic=Statistic(ResourceNames.Carrot, "10"),
     ),
     LocationData(
         15001,
         name="Must be a bunny",
         description="Farm 100 carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "100"),
+        statistic=Statistic(ResourceNames.Carrot, "100"),
         requirements=[
             Requirement(ItemNames.Carrot, 2),
             ItemNames.Expand,
@@ -517,7 +564,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Carrot Farmer",
         description="Farm 1K carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "1K"),
+        statistic=Statistic(ResourceNames.Carrot, "1K"),
         requirements=[
             Requirement(ItemNames.Carrot, 2),
             Requirement(ItemNames.Expand, 2),
@@ -528,7 +575,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K carrots",
         description="Farm 10K carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "10K"),
+        statistic=Statistic(ResourceNames.Carrot, "10K"),
         requirements=[
             Requirement(ItemNames.Carrot, 4),
             Requirement(ItemNames.Expand, 4),
@@ -539,7 +586,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100K Carrots",
         description="Farm 100K carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "100K"),
+        statistic=Statistic(ResourceNames.Carrot, "100K"),
         requirements=[
             Requirement(ItemNames.Carrot, 5),
             Requirement(ItemNames.Expand, 5),
@@ -552,7 +599,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="All the carrots",
         description="Farm 1M carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "1M"),
+        statistic=Statistic(ResourceNames.Carrot, "1M"),
         requirements=[
             Requirement(ItemNames.Carrot, 6),
             Requirement(ItemNames.Expand, 6),
@@ -565,7 +612,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Carrots",
         description="Farm 10M carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "10M"),
+        statistic=Statistic(ResourceNames.Carrot, "10M"),
         requirements=[
             Requirement(ItemNames.Carrot, 7),
             Requirement(ItemNames.Expand, 7),
@@ -578,7 +625,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100M Carrots",
         description="Farm 100M carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "100M"),
+        statistic=Statistic(ResourceNames.Carrot, "100M"),
         requirements=[
             Requirement(ItemNames.Carrot, 8),
             Requirement(ItemNames.Expand, 8),
@@ -591,7 +638,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Orange you glad you're done with carrots?",
         description="Farm 1B carrots",
         region=RegionNames.Carrot,
-        statistic=Statistic(Resources.Carrot, "1B"),
+        statistic=Statistic(ResourceNames.Carrot, "1B"),
         requirements=[
             Requirement(ItemNames.Carrot, 10),
             Requirement(ItemNames.Expand, 9),
@@ -606,21 +653,21 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Wood",
         description="Farm 10 wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "10"),
+        statistic=Statistic(ResourceNames.Wood, "10"),
     ),
     LocationData(
         16001,
         name="100 Wood",
         description="Farm 100 wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "100"),
+        statistic=Statistic(ResourceNames.Wood, "100"),
     ),
     LocationData(
         16002,
         name="Deforestation",
         description="Farm 1K Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "1K"),
+        statistic=Statistic(ResourceNames.Wood, "1K"),
         requirements=[
             ItemNames.Expand,
             ItemNames.Trees
@@ -631,7 +678,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K Wood",
         description="Farm 10K Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "10K"),
+        statistic=Statistic(ResourceNames.Wood, "10K"),
         requirements=[
             Requirement(ItemNames.Trees, 2),
             Requirement(ItemNames.Expand, 2),
@@ -644,7 +691,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100K Wood",
         description="Farm 100K Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "100K"),
+        statistic=Statistic(ResourceNames.Wood, "100K"),
         requirements=[
             Requirement(ItemNames.Trees, 3),
             Requirement(ItemNames.Expand, 3),
@@ -657,7 +704,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="1M Wood",
         description="Farm 1M Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "1M"),
+        statistic=Statistic(ResourceNames.Wood, "1M"),
         requirements=[
             Requirement(ItemNames.Trees, 5),
             Requirement(ItemNames.Expand, 5),
@@ -670,7 +717,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Wood",
         description="Farm 10M Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "10M"),
+        statistic=Statistic(ResourceNames.Wood, "10M"),
         requirements=[
             Requirement(ItemNames.Trees, 6),
             Requirement(ItemNames.Expand, 6),
@@ -683,7 +730,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100M Wood",
         description="Farm 100M Wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "100M"),
+        statistic=Statistic(ResourceNames.Wood, "100M"),
         requirements=[
             Requirement(ItemNames.Trees, 8),
             Requirement(ItemNames.Expand, 7),
@@ -696,7 +743,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Big Wood Farmer",
         description="Farm 1B wood",
         region=RegionNames.Wood,
-        statistic=Statistic(Resources.Wood, "1B"),
+        statistic=Statistic(ResourceNames.Wood, "1B"),
         requirements=[
             Requirement(ItemNames.Trees, 10),
             Requirement(ItemNames.Expand, 9),
@@ -709,7 +756,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Woodn't you know it, you're on the clock",
         description="Farm 1B wood in 1 minute",
         region=RegionNames.Wood,
-        timed=TimedStatistic(Resources.Wood, "1B", "1m"),
+        timed=TimedStatistic(ResourceNames.Wood, "1B", "1m"),
         requirements=[
             Requirement(ItemNames.Trees, 10),
             RuleNames.MaxedOutFarm
@@ -722,21 +769,21 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Pumpkins",
         description="Farm 10 pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "10"),
+        statistic=Statistic(ResourceNames.Pumpkin, "10"),
     ),
     LocationData(
         17001,
         name="Jack Collector",
         description="Farm 100 pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "100"),
+        statistic=Statistic(ResourceNames.Pumpkin, "100"),
     ),
     LocationData(
         17002,
         name="1K Pumpkins",
         description="Farm 1K Pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "1K"),
+        statistic=Statistic(ResourceNames.Pumpkin, "1K"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 2),
             Requirement(ItemNames.Expand, 3),
@@ -748,7 +795,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K Pumpkins",
         description="Farm 10K Pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "10K"),
+        statistic=Statistic(ResourceNames.Pumpkin, "10K"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 3),
             Requirement(ItemNames.Expand, 3),
@@ -760,7 +807,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100K Pumpkins",
         description="Farm 100K Pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "100K"),
+        statistic=Statistic(ResourceNames.Pumpkin, "100K"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 4),
             Requirement(ItemNames.Expand, 3),
@@ -772,7 +819,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="1M Pumpkins",
         description="Farm 1M Pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "1M"),
+        statistic=Statistic(ResourceNames.Pumpkin, "1M"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 5),
             Requirement(ItemNames.Expand, 3),
@@ -784,7 +831,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Pumpkins",
         description="Farm 10M Pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "10M"),
+        statistic=Statistic(ResourceNames.Pumpkin, "10M"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 6),
             Requirement(ItemNames.Expand, 3),
@@ -796,7 +843,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Big Pumpkin Farmer",
         description="Farm 100M pumpkins",
         region=RegionNames.Pumpkins,
-        statistic=Statistic(Resources.Pumpkin, "100M"),
+        statistic=Statistic(ResourceNames.Pumpkin, "100M"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 7),
             Requirement(ItemNames.Expand, 4),
@@ -808,7 +855,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Pumpkin Master",
         description="Farm 20M pumpkins in 1 minute",
         region=RegionNames.Pumpkins,
-        timed=TimedStatistic(Resources.Pumpkin, "20M", "1m"),
+        timed=TimedStatistic(ResourceNames.Pumpkin, "20M", "1m"),
         requirements=[
             Requirement(ItemNames.Pumpkins, 10),
             Requirement(ItemNames.Expand, 4),
@@ -822,14 +869,14 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Power",
         description="Farm 10 power",
         region=RegionNames.Sunflower,
-        statistic=Statistic(Resources.Power, "10"),
+        statistic=Statistic(ResourceNames.Power, "10"),
     ),
     LocationData(
         18001,
         name="Flower Power",
         description="Farm 100 power",
         region=RegionNames.Sunflower,
-        statistic=Statistic(Resources.Power, "100"),
+        statistic=Statistic(ResourceNames.Power, "100"),
     ),
     LocationData(
         18002,
@@ -837,7 +884,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Farm 1K Power",
         region=RegionNames.Sunflower,
         achievement="POWER_FARMER",
-        statistic=Statistic(Resources.Power, "1K"),
+        statistic=Statistic(ResourceNames.Power, "1K"),
         requirements=[
             Requirement(ItemNames.Expand, 3),
         ],
@@ -847,7 +894,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Over 9000!",
         description="Farm 9001 power",
         region=RegionNames.Sunflower,
-        statistic=Statistic(Resources.Power, "9001"),
+        statistic=Statistic(ResourceNames.Power, "9001"),
         requirements=[
             Requirement(ItemNames.Expand, 4),
             Requirement(ItemNames.Drone_Speed, 2),
@@ -861,7 +908,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Unlimited Power Farmer",
         description="Farm 100K Power",
         region=RegionNames.Sunflower,
-        statistic=Statistic(Resources.Power, "100K"),
+        statistic=Statistic(ResourceNames.Power, "100K"),
         requirements=[
             Requirement(ItemNames.Expand, 5),
             Requirement(ItemNames.Drone_Speed, 3),
@@ -874,7 +921,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Sunflower Master",
         description="Farm 12K power in 1 minute",
         region=RegionNames.Sunflower,
-        timed=TimedStatistic(Resources.Power, "12K", "1m"),
+        timed=TimedStatistic(ResourceNames.Power, "12K", "1m"),
         requirements=[
             RuleNames.MaxedOutFarm,
         ]
@@ -886,21 +933,21 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Cacti",
         description="Farm 10 cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "10")
+        statistic=Statistic(ResourceNames.Cactus, "10")
     ),
     LocationData(
         19001,
         name="A Little Pokey",
         description="Farm 100 cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "100")
+        statistic=Statistic(ResourceNames.Cactus, "100")
     ),
     LocationData(
         19002,
         name="Can't touch this (ow!)",
         description="Farm 1K Cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "1K"),
+        statistic=Statistic(ResourceNames.Cactus, "1K"),
         requirements=[
             Requirement(ItemNames.Expand, 2),
         ]
@@ -910,7 +957,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K Cacti",
         description="Farm 10K Cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "10K"),
+        statistic=Statistic(ResourceNames.Cactus, "10K"),
         requirements=[
             Requirement(ItemNames.Expand, 4),
         ]
@@ -920,7 +967,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Kinda Prickly",
         description="Farm 100K cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "100K"),
+        statistic=Statistic(ResourceNames.Cactus, "100K"),
         requirements=[
             Requirement(ItemNames.Expand, 5),
         ]
@@ -930,7 +977,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Big Cactus Farmer",
         description="Farm 1M cacti",
         region=RegionNames.Cactus,
-        statistic=Statistic(Resources.Cactus, "1M"),
+        statistic=Statistic(ResourceNames.Cactus, "1M"),
         requirements=[
             Requirement(ItemNames.Expand, 6),
         ]
@@ -940,7 +987,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Cactus Master",
         description="Farm 20M cacti in 1 minute",
         region=RegionNames.Cactus,
-        timed=TimedStatistic(Resources.Cactus, "20M", "1m"),
+        timed=TimedStatistic(ResourceNames.Cactus, "20M", "1m"),
         requirements=[
             RuleNames.MaxedOutFarm
         ]
@@ -952,21 +999,21 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Gold",
         description="Farm 10 Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "10")
+        statistic=Statistic(ResourceNames.Gold, "10")
     ),
     LocationData(
         20001,
         name="Golden Thumb",
         description="Farm 100 Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "100")
+        statistic=Statistic(ResourceNames.Gold, "100")
     ),
     LocationData(
         20002,
         name="Gold Farmer",
         description="Farm 1K Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "1K"),
+        statistic=Statistic(ResourceNames.Gold, "1K"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -977,7 +1024,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Raking in the Gold",
         description="Farm 10K Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "10K"),
+        statistic=Statistic(ResourceNames.Gold, "10K"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -988,7 +1035,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="All that Glitters",
         description="Farm 100K Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "100K"),
+        statistic=Statistic(ResourceNames.Gold, "100K"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -1000,7 +1047,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Gold Mine",
         description="Farm 1M Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "1M"),
+        statistic=Statistic(ResourceNames.Gold, "1M"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -1012,7 +1059,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Gold",
         description="Farm 10M Gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "10M"),
+        statistic=Statistic(ResourceNames.Gold, "10M"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -1024,7 +1071,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Going for Gold",
         description="Farm 100M gold",
         region=RegionNames.Maze,
-        statistic=Statistic(Resources.Gold, "100M"),
+        statistic=Statistic(ResourceNames.Gold, "100M"),
         requirements=[
             ItemNames.Senses,
             ItemNames.Operators,
@@ -1036,7 +1083,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Maze Master",
         description="Farm 2M gold in 1 minute",
         region=RegionNames.Maze,
-        timed=TimedStatistic(Resources.Gold, "2M", "1m"),
+        timed=TimedStatistic(ResourceNames.Gold, "2M", "1m"),
         requirements=[
             Requirement(ItemNames.Mazes, 5),
             RuleNames.MaxedOutFarm,
@@ -1049,14 +1096,14 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Bones",
         description="Farm 10 Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "10")
+        statistic=Statistic(ResourceNames.Bone, "10")
     ),
     LocationData(
         21001,
         name="Bone Farmer",
         description="Farm 100 Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "100"),
+        statistic=Statistic(ResourceNames.Bone, "100"),
         requirements=[
             ItemNames.Loop,
         ]
@@ -1066,7 +1113,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="1K Bones",
         description="Farm 1K Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "1K"),
+        statistic=Statistic(ResourceNames.Bone, "1K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Expand, 3),
@@ -1077,7 +1124,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K Bones",
         description="Farm 10K Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "10K"),
+        statistic=Statistic(ResourceNames.Bone, "10K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 2),
@@ -1089,7 +1136,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100K Bones",
         description="Farm 100K Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "100K"),
+        statistic=Statistic(ResourceNames.Bone, "100K"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 3),
@@ -1101,7 +1148,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="1M Bones",
         description="Farm 1M Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "1M"),
+        statistic=Statistic(ResourceNames.Bone, "1M"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 4),
@@ -1113,7 +1160,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10M Bones",
         description="Farm 1M Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "10M"),
+        statistic=Statistic(ResourceNames.Bone, "10M"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 4),
@@ -1125,7 +1172,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Big Bone Farmer",
         description="Farm 100M Bones",
         region=RegionNames.Dinos,
-        statistic=Statistic(Resources.Bone, "100M"),
+        statistic=Statistic(ResourceNames.Bone, "100M"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 5),
@@ -1137,7 +1184,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Dino Master",
         description="Farm 1M bones in 1 minute",
         region=RegionNames.Dinos,
-        timed=TimedStatistic(Resources.Bone, "1M", "1m"),
+        timed=TimedStatistic(ResourceNames.Bone, "1M", "1m"),
         requirements=[
             ItemNames.Loop,
             Requirement(ItemNames.Dinosaurs, 5),
@@ -1151,28 +1198,28 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="A bit weird",
         description="Farm 1 weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "1"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "1"),
     ),
     LocationData(
         22001,
         name="10 Weird Substance",
         description="Farm 10 weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "10"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "10"),
     ),
     LocationData(
         22002,
         name="That's kinda weird",
         description="Farm 100 weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "100"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "100"),
     ),
     LocationData(
         22003,
         name="That's really weird",
         description="Farm 1K weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "1K"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "1K"),
         requirements=[
             ItemNames.Megafarm,
             ItemNames.Functions,
@@ -1184,7 +1231,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10K Weird Substance",
         description="Farm 10K weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "10K"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "10K"),
         requirements=[
             Requirement(ItemNames.Megafarm, 2),
             Requirement(ItemNames.Expand, 2),
@@ -1197,7 +1244,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="100K Weird Substance",
         description="Farm 100K weird substance",
         region=RegionNames.WeirdSubstance,
-        statistic=Statistic(Resources.Weird_Substance, "100K"),
+        statistic=Statistic(ResourceNames.Weird_Substance, "100K"),
         requirements=[
             Requirement(ItemNames.Megafarm, 3),
             Requirement(ItemNames.Expand, 3),
@@ -1206,14 +1253,389 @@ ALL_LOCATION_DATA: list[LocationData] = [
         ],
     ),
     # endregion
-    #region 23Ks Grass Sanity
+    # region 23Ks-24Ks Grass Sanity
+    *add_grass_sanity(),
+    # endregion
+    # region 25Ks Unlock Shop
 
-    #endregion
-    # region 99Ks Timing
+    *add_all_shops(),
 
-
-
+    # *add_shops(25000, UnlockNames.Loops),
+    # *add_shops(25001, UnlockNames.Hats),
+    # *add_shops(25002, UnlockNames.Speed, 5),
+    # *add_shops(25007, UnlockNames.Grass, 10),
+    # *add_shops(25017, UnlockNames.Expand, 9),
+    # *add_shops(25026, UnlockNames.Plant),
+    # *add_shops(25027, UnlockNames.Carrots, 10),
+    # *add_shops(25037, UnlockNames.Teleport),
+    # *add_shops(25038, UnlockNames.Debug),
+    # *add_shops(25039, UnlockNames.Operators),
+    # *add_shops(25040, UnlockNames.Watering, 9),
+    # *add_shops(25049, UnlockNames.Trees, 10),
+    # *add_shops(25059, UnlockNames.Debug2),
+    # *add_shops(25060, UnlockNames.Timing),
+    # *add_shops(25061, UnlockNames.Fertilizer, 4),
+    # *add_shops(25065, UnlockNames.Sunflowers),
+    # *add_shops(25066, UnlockNames.Pumpkins, 10),
+    # *add_shops(25076, UnlockNames.Simulation),
+    # *add_shops(25077, UnlockNames.Lists),
+    # *add_shops(25078, UnlockNames.Functions),
+    # *add_shops(25079, UnlockNames.Mazes, 6),
+    # *add_shops(25085, UnlockNames.PowerFlip),
+    # *add_shops(25086, UnlockNames.Cactus, 6),
+    # *add_shops(25092, UnlockNames.Polyculture, 5),
+    # *add_shops(25097, UnlockNames.Leaderboard),
+    # *add_shops(25098, UnlockNames.Dictionaries),
+    # *add_shops(25099, UnlockNames.Import),
+    # *add_shops(25100, UnlockNames.Utilities),
+    # *add_shops(25101, UnlockNames.TopHat),
+    # *add_shops(25102, UnlockNames.Megafarm, 5),
+    # *add_shops(25107, UnlockNames.Dinosaurs, 6),
+    # *add_shops(25113, UnlockNames.Costs),
+    # *add_shops(25114, UnlockNames.TheFarmersRemains),
+    # *add_shops(25115, UnlockNames.AutoUnlock),
 
     # endregion
-] + add_grass_sanity()
+    # region 26Ks Bamboo
+    LocationData(
+        26000,
+        name="10 Bamboo",
+        description="Farm 10 Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "10")
+    ),
+    LocationData(
+        26001,
+        name="100 Bamboo",
+        description="Farm 100 Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "100")
+    ),
+    LocationData(
+        26002,
+        name="1K Bamboo",
+        description="Farm 1K Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "1K")
+    ),
+    LocationData(
+        26003,
+        name="10K Bamboo",
+        description="Farm 10K Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "10K")
+    ),
+    LocationData(
+        26004,
+        name="100K Bamboo",
+        description="Farm 100K Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "100K")
+    ),
+    LocationData(
+        26005,
+        name="1M Bamboo",
+        description="Farm 1M Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "1M")
+    ),
+    LocationData(
+        26006,
+        name="10M Bamboo",
+        description="Farm 10M Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "10M")
+    ),
+    LocationData(
+        26007,
+        name="100M Bamboo",
+        description="Farm 100M Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "100M")
+    ),
+    LocationData(
+        26008,
+        name="1B Bamboo",
+        description="Farm 1B Bamboo",
+        region=RegionNames.Bamboo,
+        statistic=Statistic(ResourceNames.Bamboo, "1B")
+    ),
+    # endregion
+    # region 27Ks Rice
+    LocationData(
+        27000,
+        name="10 Rice",
+        description="Farm 10 Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "10")
+    ),
+    LocationData(
+        27001,
+        name="100 Rice",
+        description="Farm 100 Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "100")
+    ),
+    LocationData(
+        27002,
+        name="1K Rice",
+        description="Farm 1K Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "1K")
+    ),
+    LocationData(
+        27003,
+        name="10K Rice",
+        description="Farm 10K Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "10K")
+    ),
+    LocationData(
+        27004,
+        name="100K Rice",
+        description="Farm 100K Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "100K")
+    ),
+    LocationData(
+        27005,
+        name="1M Rice",
+        description="Farm 1M Rice",
+        region=RegionNames.Rice,
+        statistic=Statistic(ResourceNames.Rice, "1M")
+    ),
+    # endregion
+    # region 28Ks Dynamite
+    LocationData(
+        28000,
+        name="10 Dynamite",
+        description="Mine 10 Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "10")
+    ),
+    LocationData(
+        28001,
+        name="100 Dynamite",
+        description="Mine 100 Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "100")
+    ),
+    LocationData(
+        28002,
+        name="1K Dynamite",
+        description="Mine 1K Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "1K")
+    ),
+    LocationData(
+        28003,
+        name="10K Dynamite",
+        description="Mine 10K Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "10K")
+    ),
+    LocationData(
+        28004,
+        name="100K Dynamite",
+        description="Mine 100K Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "100K")
+    ),
+    LocationData(
+        28005,
+        name="1M Dynamite",
+        description="Mine 1M Dynamite",
+        region=RegionNames.Dynamite,
+        statistic=Statistic(ResourceNames.Dynamite, "1M")
+    ),
+    # endregion
+    # region 29Ks Coal
+    LocationData(
+        29000,
+        name="10 Coal",
+        description="Mine 10 Coal",
+        region=RegionNames.Coal,
+        statistic=Statistic(ResourceNames.Coal, "10")
+    ),
+    LocationData(
+        29001,
+        name="100 Coal",
+        description="Mine 100 Coal",
+        region=RegionNames.Coal,
+        statistic=Statistic(ResourceNames.Coal, "100")
+    ),
+    LocationData(
+        29002,
+        name="1K Coal",
+        description="Mine 1K Coal",
+        region=RegionNames.Coal,
+        statistic=Statistic(ResourceNames.Coal, "1K")
+    ),
+    LocationData(
+        29003,
+        name="10K Coal",
+        description="Mine 10K Coal",
+        region=RegionNames.Coal,
+        statistic=Statistic(ResourceNames.Coal, "10K")
+    ),
+    LocationData(
+        29004,
+        name="100K Coal",
+        description="Mine 100K Coal",
+        region=RegionNames.Coal,
+        statistic=Statistic(ResourceNames.Coal, "100K")
+    ),
+    # endregion
+    # region 30Ks Iron
+    LocationData(
+        30000,
+        name="10 Iron",
+        description="Mine 10 Iron",
+        region=RegionNames.Iron,
+        statistic=Statistic(ResourceNames.Iron, "10")
+    ),
+    LocationData(
+        30001,
+        name="100 Iron",
+        description="Mine 100 Iron",
+        region=RegionNames.Iron,
+        statistic=Statistic(ResourceNames.Iron, "100")
+    ),
+    LocationData(
+        30002,
+        name="1K Iron",
+        description="Mine 1K Iron",
+        region=RegionNames.Iron,
+        statistic=Statistic(ResourceNames.Iron, "1K")
+    ),
+    LocationData(
+        30003,
+        name="10K Iron",
+        description="Mine 10K Iron",
+        region=RegionNames.Iron,
+        statistic=Statistic(ResourceNames.Iron, "10K")
+    ),
+    LocationData(
+        30004,
+        name="100K Iron",
+        description="Mine 100K Iron",
+        region=RegionNames.Iron,
+        statistic=Statistic(ResourceNames.Iron, "100K")
+    ),
+    # endregion
+    # region 31Ks Quartz
+    LocationData(
+        31000,
+        name="10 Quartz",
+        description="Mine 10 Quartz",
+        region=RegionNames.Quartz,
+        statistic=Statistic(ResourceNames.Quartz, "10")
+    ),
+    LocationData(
+        31001,
+        name="100 Quartz",
+        description="Mine 100 Quartz",
+        region=RegionNames.Quartz,
+        statistic=Statistic(ResourceNames.Quartz, "100")
+    ),
+    LocationData(
+        31002,
+        name="1K Quartz",
+        description="Mine 1K Quartz",
+        region=RegionNames.Quartz,
+        statistic=Statistic(ResourceNames.Quartz, "1K")
+    ),
+    LocationData(
+        31003,
+        name="10K Quartz",
+        description="Mine 10K Quartz",
+        region=RegionNames.Quartz,
+        statistic=Statistic(ResourceNames.Quartz, "10K")
+    ),
+    LocationData(
+        31004,
+        name="100K Quartz",
+        description="Mine 100K Quartz",
+        region=RegionNames.Quartz,
+        statistic=Statistic(ResourceNames.Quartz, "100K")
+    ),
+    # endregion
+    # region 32Ks Blocks
+    LocationData(
+        32000,
+        name="10 Blocks",
+        description="Mine 10 Blocks",
+        region=RegionNames.Block,
+        statistic=Statistic(ResourceNames.Block, "10")
+    ),
+    LocationData(
+        32001,
+        name="100 Blocks",
+        description="Mine 100 Blocks",
+        region=RegionNames.Block,
+        statistic=Statistic(ResourceNames.Block, "100")
+    ),
+    LocationData(
+        32002,
+        name="1K Blocks",
+        description="Mine 1K Blocks",
+        region=RegionNames.Block,
+        statistic=Statistic(ResourceNames.Block, "1K")
+    ),
+    LocationData(
+        32003,
+        name="10K Blocks",
+        description="Mine 10K Blocks",
+        region=RegionNames.Block,
+        statistic=Statistic(ResourceNames.Block, "10K")
+    ),
+    LocationData(
+        32004,
+        name="100K Blocks",
+        description="Mine 100K Blocks",
+        region=RegionNames.Block,
+        statistic=Statistic(ResourceNames.Block, "100K")
+    ),
+    # endregion
+    # region 33Ks Mushrooms
+    LocationData(
+        33000,
+        name="10 Mushrooms",
+        description="Farm 10 Mushrooms",
+        region=RegionNames.Mushroom,
+        statistic=Statistic(ResourceNames.Mushroom, "10")
+    ),
+    LocationData(
+        33001,
+        name="100 Mushrooms",
+        description="Farm 100 Mushrooms",
+        region=RegionNames.Mushroom,
+        statistic=Statistic(ResourceNames.Mushroom, "100")
+    ),
+    LocationData(
+        33002,
+        name="1K Mushrooms",
+        description="Farm 1K Mushrooms",
+        region=RegionNames.Mushroom,
+        statistic=Statistic(ResourceNames.Mushroom, "1K")
+    ),
+    LocationData(
+        33003,
+        name="10K Mushrooms",
+        description="Farm 10K Mushrooms",
+        region=RegionNames.Mushroom,
+        statistic=Statistic(ResourceNames.Mushroom, "10K")
+    ),
+    LocationData(
+        33004,
+        name="100K Mushrooms",
+        description="Farm 100K Mushrooms",
+        region=RegionNames.Mushroom,
+        statistic=Statistic(ResourceNames.Mushroom, "100K")
+    ),
+    # endregion
+    # region 99Ks Timing
+
+    # endregion
+]
 """All location data including names, descriptions, regions, and rules."""

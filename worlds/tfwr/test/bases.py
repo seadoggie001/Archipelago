@@ -4,7 +4,7 @@ from ..Data.Crops import ALL_CROPS
 from ..Data.Item import ALL_ITEM_DATA, ItemNames
 from ..Data.Location import ALL_LOCATION_DATA
 from ..Data.Region import RegionNames, ALL_REGION_DATA
-from ..Data.Resources import Resources
+from ..Data.ResourceNames import ResourceNames
 from ..world import TFWRWorld
 
 
@@ -53,29 +53,32 @@ class TFWRTestBase(WorldTestBase):
     def test_healer_access(self) -> None:
         with self.subTest("Tests that Healer is accessible"):
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer]],
+                                        [[ItemNames.Fertilizer.value]],
                                         only_check_listed=True)
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer, ItemNames.Grass]],
+                                        [[ItemNames.Fertilizer.value, ItemNames.Grass.value]],
                                         only_check_listed=True)
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer, ItemNames.Plant, ItemNames.Trees]],
+                                        [[ItemNames.Fertilizer.value, ItemNames.Plant.value,
+                                          ItemNames.Trees.value]],
                                         only_check_listed=True)
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer, ItemNames.Plant, ItemNames.Carrot]],
+                                        [[ItemNames.Fertilizer.value, ItemNames.Plant.value,
+                                          ItemNames.Carrot.value]],
                                         only_check_listed=True)
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer, ItemNames.Plant, ItemNames.Carrot, ItemNames.Pumpkins]],
+                                        [[ItemNames.Fertilizer.value, ItemNames.Plant.value,
+                                          ItemNames.Carrot.value, ItemNames.Pumpkins.value]],
                                         only_check_listed=True)
             self.assertAccessDependency(["Healer"],
-                                        [[ItemNames.Fertilizer, ItemNames.Plant, ItemNames.Carrot, ItemNames.Pumpkins,
-                                          ItemNames.Cactus]],
+                                        [[ItemNames.Fertilizer.value, ItemNames.Plant.value,
+                                          ItemNames.Carrot.value, ItemNames.Pumpkins.value, ItemNames.Cactus.value]],
                                         only_check_listed=True)
 
     def test_prize_pumpkin_rule(self) -> None:
         with self.subTest("Tests that Prize Pumpkin is accessible"):
-            for item in [ItemNames.Expand, ItemNames.Loop, ItemNames.Pumpkins, ItemNames.Carrot, ItemNames.Variables,
-                         ItemNames.Carrot, ItemNames.Plant]:
+            for item in [ItemNames.Expand.value, ItemNames.Loop.value, ItemNames.Pumpkins.value, ItemNames.Carrot.value,
+                         ItemNames.Variables.value, ItemNames.Carrot.value, ItemNames.Plant.value]:
                 self.assertAccessDependency(["Prize Pumpkin"], [[item]], only_check_listed=True)
 
     def test_includes_all_locations(self) -> None:
@@ -91,10 +94,13 @@ class TFWRTestBase(WorldTestBase):
             for crop in [crop.result for crop in ALL_CROPS if crop.tier == 2]:
                 for number in ["10", "100", "1K", "10K", "100K", "1M", "10M", "100M"]:
                     self.assertTrue(contains_crop_value(crop, number), crop + " should contain " + number)
-            for crop in [Resources.Cactus, Resources.Weird_Substance]:
+            for crop in [crop.result for crop in ALL_CROPS if crop.tier == 3]:
+                for number in ["10", "100", "1K", "10K", "100K", "1M"]:
+                    self.assertTrue(contains_crop_value(crop, number), crop + " should contain " + number)
+            for crop in [crop.result for crop in ALL_CROPS if crop.tier == 4]:
                 for number in ["10", "100", "1K", "10K", "100K"]:
                     self.assertTrue(contains_crop_value(crop, number), crop + " should contain " + number)
-            for crop in [Resources.Power]:
+            for crop in [ResourceNames.Power]:
                 for number in ["10", "100", "1K", "9001", "100K"]:
                     self.assertTrue(contains_crop_value(crop, number), crop + " should contain " + number)
 
@@ -139,7 +145,7 @@ class TFWRTestBase(WorldTestBase):
     def test_for_all_regions(self) -> None:
         with self.subTest("Tests there are no regions missing"):
             for i in ALL_REGION_DATA:
-                if i.name in RegionNames.Regions:
+                if i.name in RegionNames:
                     pass
                 else:
                     self.assertTrue(False, "Region " + i.name + " is missing")
