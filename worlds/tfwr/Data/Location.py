@@ -9,6 +9,7 @@ from ..Data.ResourceNames import ResourceNames
 
 class Options:
     GrassSanity = "Grass Sanity"
+    DLC = "DLC"
 
 
 class UnlockNames:
@@ -102,19 +103,6 @@ def add_all_shops() -> list[LocationData]:
             unlock=unlock,
         ))
         loc_id += 1
-    return locations
-
-
-def add_shops(first_id: int, name: str, count: int = 1) -> list[LocationData]:
-    locations: list[LocationData] = []
-    for i in range(count):
-        locations.append(LocationData(
-            first_id + i - 1,
-            name=shop_name(name, i, count),
-            description=shop_desc,
-            region=RegionNames.UnlockShop,
-            requirements=[]
-        ))
     return locations
 
 
@@ -1302,63 +1290,72 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Bamboo",
         description="Farm 10 Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "10")
+        statistic=Statistic(ResourceNames.Bamboo, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         26001,
         name="100 Bamboo",
         description="Farm 100 Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "100")
+        statistic=Statistic(ResourceNames.Bamboo, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         26002,
         name="1K Bamboo",
         description="Farm 1K Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "1K")
+        statistic=Statistic(ResourceNames.Bamboo, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         26003,
         name="10K Bamboo",
         description="Farm 10K Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "10K")
+        statistic=Statistic(ResourceNames.Bamboo, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         26004,
         name="100K Bamboo",
         description="Farm 100K Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "100K")
+        statistic=Statistic(ResourceNames.Bamboo, "100K"),
+        option=Options.DLC,
     ),
     LocationData(
         26005,
         name="1M Bamboo",
         description="Farm 1M Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "1M")
+        statistic=Statistic(ResourceNames.Bamboo, "1M"),
+        option=Options.DLC,
     ),
     LocationData(
         26006,
         name="10M Bamboo",
         description="Farm 10M Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "10M")
+        statistic=Statistic(ResourceNames.Bamboo, "10M"),
+        option=Options.DLC,
     ),
     LocationData(
         26007,
         name="100M Bamboo",
         description="Farm 100M Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "100M")
+        statistic=Statistic(ResourceNames.Bamboo, "100M"),
+        option=Options.DLC,
     ),
     LocationData(
         26008,
         name="1B Bamboo",
         description="Farm 1B Bamboo",
         region=RegionNames.Bamboo,
-        statistic=Statistic(ResourceNames.Bamboo, "1B")
+        statistic=Statistic(ResourceNames.Bamboo, "1B"),
+        option=Options.DLC,
     ),
     # endregion
     # region 27Ks Rice
@@ -1367,42 +1364,48 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Rice",
         description="Farm 10 Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "10")
+        statistic=Statistic(ResourceNames.Rice, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         27001,
         name="100 Rice",
         description="Farm 100 Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "100")
+        statistic=Statistic(ResourceNames.Rice, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         27002,
         name="1K Rice",
         description="Farm 1K Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "1K")
+        statistic=Statistic(ResourceNames.Rice, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         27003,
         name="10K Rice",
         description="Farm 10K Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "10K")
+        statistic=Statistic(ResourceNames.Rice, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         27004,
         name="100K Rice",
         description="Farm 100K Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "100K")
+        statistic=Statistic(ResourceNames.Rice, "100K"),
+        option=Options.DLC,
     ),
     LocationData(
         27005,
         name="1M Rice",
         description="Farm 1M Rice",
         region=RegionNames.Rice,
-        statistic=Statistic(ResourceNames.Rice, "1M")
+        statistic=Statistic(ResourceNames.Rice, "1M"),
+        option=Options.DLC,
     ),
     # endregion
     # region 28Ks Dynamite
@@ -1411,42 +1414,48 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Dynamite",
         description="Mine 10 Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "10")
+        statistic=Statistic(ResourceNames.Dynamite, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         28001,
         name="100 Dynamite",
         description="Mine 100 Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "100")
+        statistic=Statistic(ResourceNames.Dynamite, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         28002,
         name="1K Dynamite",
         description="Mine 1K Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "1K")
+        statistic=Statistic(ResourceNames.Dynamite, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         28003,
         name="10K Dynamite",
         description="Mine 10K Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "10K")
+        statistic=Statistic(ResourceNames.Dynamite, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         28004,
         name="100K Dynamite",
         description="Mine 100K Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "100K")
+        statistic=Statistic(ResourceNames.Dynamite, "100K"),
+        option=Options.DLC,
     ),
     LocationData(
         28005,
         name="1M Dynamite",
         description="Mine 1M Dynamite",
         region=RegionNames.Dynamite,
-        statistic=Statistic(ResourceNames.Dynamite, "1M")
+        statistic=Statistic(ResourceNames.Dynamite, "1M"),
+        option=Options.DLC,
     ),
     # endregion
     # region 29Ks Coal
@@ -1455,35 +1464,40 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Coal",
         description="Mine 10 Coal",
         region=RegionNames.Coal,
-        statistic=Statistic(ResourceNames.Coal, "10")
+        statistic=Statistic(ResourceNames.Coal, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         29001,
         name="100 Coal",
         description="Mine 100 Coal",
         region=RegionNames.Coal,
-        statistic=Statistic(ResourceNames.Coal, "100")
+        statistic=Statistic(ResourceNames.Coal, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         29002,
         name="1K Coal",
         description="Mine 1K Coal",
         region=RegionNames.Coal,
-        statistic=Statistic(ResourceNames.Coal, "1K")
+        statistic=Statistic(ResourceNames.Coal, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         29003,
         name="10K Coal",
         description="Mine 10K Coal",
         region=RegionNames.Coal,
-        statistic=Statistic(ResourceNames.Coal, "10K")
+        statistic=Statistic(ResourceNames.Coal, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         29004,
         name="100K Coal",
         description="Mine 100K Coal",
         region=RegionNames.Coal,
-        statistic=Statistic(ResourceNames.Coal, "100K")
+        statistic=Statistic(ResourceNames.Coal, "100K"),
+        option=Options.DLC,
     ),
     # endregion
     # region 30Ks Iron
@@ -1492,35 +1506,40 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Iron",
         description="Mine 10 Iron",
         region=RegionNames.Iron,
-        statistic=Statistic(ResourceNames.Iron, "10")
+        statistic=Statistic(ResourceNames.Iron, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         30001,
         name="100 Iron",
         description="Mine 100 Iron",
         region=RegionNames.Iron,
-        statistic=Statistic(ResourceNames.Iron, "100")
+        statistic=Statistic(ResourceNames.Iron, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         30002,
         name="1K Iron",
         description="Mine 1K Iron",
         region=RegionNames.Iron,
-        statistic=Statistic(ResourceNames.Iron, "1K")
+        statistic=Statistic(ResourceNames.Iron, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         30003,
         name="10K Iron",
         description="Mine 10K Iron",
         region=RegionNames.Iron,
-        statistic=Statistic(ResourceNames.Iron, "10K")
+        statistic=Statistic(ResourceNames.Iron, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         30004,
         name="100K Iron",
         description="Mine 100K Iron",
         region=RegionNames.Iron,
-        statistic=Statistic(ResourceNames.Iron, "100K")
+        statistic=Statistic(ResourceNames.Iron, "100K"),
+        option=Options.DLC,
     ),
     # endregion
     # region 31Ks Quartz
@@ -1529,35 +1548,40 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Quartz",
         description="Mine 10 Quartz",
         region=RegionNames.Quartz,
-        statistic=Statistic(ResourceNames.Quartz, "10")
+        statistic=Statistic(ResourceNames.Quartz, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         31001,
         name="100 Quartz",
         description="Mine 100 Quartz",
         region=RegionNames.Quartz,
-        statistic=Statistic(ResourceNames.Quartz, "100")
+        statistic=Statistic(ResourceNames.Quartz, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         31002,
         name="1K Quartz",
         description="Mine 1K Quartz",
         region=RegionNames.Quartz,
-        statistic=Statistic(ResourceNames.Quartz, "1K")
+        statistic=Statistic(ResourceNames.Quartz, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         31003,
         name="10K Quartz",
         description="Mine 10K Quartz",
         region=RegionNames.Quartz,
-        statistic=Statistic(ResourceNames.Quartz, "10K")
+        statistic=Statistic(ResourceNames.Quartz, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         31004,
         name="100K Quartz",
         description="Mine 100K Quartz",
         region=RegionNames.Quartz,
-        statistic=Statistic(ResourceNames.Quartz, "100K")
+        statistic=Statistic(ResourceNames.Quartz, "100K"),
+        option=Options.DLC,
     ),
     # endregion
     # region 32Ks Blocks
@@ -1566,35 +1590,40 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Blocks",
         description="Mine 10 Blocks",
         region=RegionNames.Block,
-        statistic=Statistic(ResourceNames.Block, "10")
+        statistic=Statistic(ResourceNames.Block, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         32001,
         name="100 Blocks",
         description="Mine 100 Blocks",
         region=RegionNames.Block,
-        statistic=Statistic(ResourceNames.Block, "100")
+        statistic=Statistic(ResourceNames.Block, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         32002,
         name="1K Blocks",
         description="Mine 1K Blocks",
         region=RegionNames.Block,
-        statistic=Statistic(ResourceNames.Block, "1K")
+        statistic=Statistic(ResourceNames.Block, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         32003,
         name="10K Blocks",
         description="Mine 10K Blocks",
         region=RegionNames.Block,
-        statistic=Statistic(ResourceNames.Block, "10K")
+        statistic=Statistic(ResourceNames.Block, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         32004,
         name="100K Blocks",
         description="Mine 100K Blocks",
         region=RegionNames.Block,
-        statistic=Statistic(ResourceNames.Block, "100K")
+        statistic=Statistic(ResourceNames.Block, "100K"),
+        option=Options.DLC,
     ),
     # endregion
     # region 33Ks Mushrooms
@@ -1603,35 +1632,40 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="10 Mushrooms",
         description="Farm 10 Mushrooms",
         region=RegionNames.Mushroom,
-        statistic=Statistic(ResourceNames.Mushroom, "10")
+        statistic=Statistic(ResourceNames.Mushroom, "10"),
+        option=Options.DLC,
     ),
     LocationData(
         33001,
         name="100 Mushrooms",
         description="Farm 100 Mushrooms",
         region=RegionNames.Mushroom,
-        statistic=Statistic(ResourceNames.Mushroom, "100")
+        statistic=Statistic(ResourceNames.Mushroom, "100"),
+        option=Options.DLC,
     ),
     LocationData(
         33002,
         name="1K Mushrooms",
         description="Farm 1K Mushrooms",
         region=RegionNames.Mushroom,
-        statistic=Statistic(ResourceNames.Mushroom, "1K")
+        statistic=Statistic(ResourceNames.Mushroom, "1K"),
+        option=Options.DLC,
     ),
     LocationData(
         33003,
         name="10K Mushrooms",
         description="Farm 10K Mushrooms",
         region=RegionNames.Mushroom,
-        statistic=Statistic(ResourceNames.Mushroom, "10K")
+        statistic=Statistic(ResourceNames.Mushroom, "10K"),
+        option=Options.DLC,
     ),
     LocationData(
         33004,
         name="100K Mushrooms",
         description="Farm 100K Mushrooms",
         region=RegionNames.Mushroom,
-        statistic=Statistic(ResourceNames.Mushroom, "100K")
+        statistic=Statistic(ResourceNames.Mushroom, "100K"),
+        option=Options.DLC,
     ),
     # endregion
     # region 99Ks Timing

@@ -35,7 +35,8 @@ def set_all_entrance_rules(world: TFWRWorld) -> None:
     for regionData in ALL_REGION_DATA:
         entrance_names = []
 
-        custom_entrance = False
+        if regionData.is_dlc and world.options.dlc.value == 0:
+            continue
         region = world.get_region(regionData.name)
         # if we're using crop randomization and this is a crop-region
         if world.options.crop_cost.value and regionData.resource:

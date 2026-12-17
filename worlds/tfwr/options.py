@@ -17,6 +17,9 @@ class Goal(Choice):
     option_dinosaur_tail = 1
     """Create a dinosaur with a length of 1K"""
 
+class DLC(Toggle):
+    """Include the DLC items in logic. You must own the DLC. To skip DLC items when owning, manage the game in Steam"""
+    display_name = "Include DLC"
 
 class EarlyRiser(Toggle):
     """Require the ``plant`` item to be located early. Makes starting faster"""
@@ -123,6 +126,7 @@ class TFWROptions(PerGameCommonOptions):
     early_riser: EarlyRiser
     grass_sanity: GrassSanity
     goal: Goal
+    dlc: DLC
     crop_cost: CropCost
     trap_percentage: TrapPercentage
     crop_target_10: CropTarget10
@@ -140,6 +144,8 @@ def valid_options(options: TFWROptions, option: str | None) -> bool:
     """Checks if a Location should be included in the world"""
     if option == Options.GrassSanity:
         return options.grass_sanity.value == 1
+    elif option == Options.DLC:
+        return options.dlc.value == 1
     elif option == "":
         return True
     elif option is None:
@@ -152,6 +158,7 @@ option_groups = [
         "General",
         [
             Goal,
+            DLC,
             EarlyRiser,
             CropCost,
             TrapPercentage,

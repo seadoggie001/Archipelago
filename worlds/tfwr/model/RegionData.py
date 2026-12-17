@@ -44,6 +44,8 @@ class RegionData:
 
     entrance_name: str = ""
 
+    is_dlc: bool = False
+
     def __post_init__(self):
         if self.parent is not None:
             self.entrance_name = f"{self.parent} -> {self.name}"

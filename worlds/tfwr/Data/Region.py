@@ -119,12 +119,22 @@ ALL_REGION_DATA: list[RegionData] = [
         parent=RegionNames.Start,
     ),
     RegionData(
+        name=RegionNames.Block,
+        parent=RegionNames.Start,
+        requirements=[
+            ItemNames.Mining,
+        ],
+        resource=ResourceNames.Block,
+        is_dlc=True,
+    ),
+    RegionData(
         name=RegionNames.Bamboo,
         parent=RegionNames.Crop,
         requirements=[
 
         ],
         resource=ResourceNames.Bamboo,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Rice,
@@ -133,6 +143,7 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Rice,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Dynamite,
@@ -141,6 +152,7 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Dynamite,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Coal,
@@ -149,6 +161,7 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Coal,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Iron,
@@ -157,6 +170,7 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Iron,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Quartz,
@@ -165,14 +179,7 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Quartz,
-    ),
-    RegionData(
-        name=RegionNames.Block,
-        parent=RegionNames.Crop,
-        requirements=[
-
-        ],
-        resource=ResourceNames.Block,
+        is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Mushroom,
@@ -181,5 +188,6 @@ ALL_REGION_DATA: list[RegionData] = [
 
         ],
         resource=ResourceNames.Mushroom,
+        is_dlc=True,
     )
 ]

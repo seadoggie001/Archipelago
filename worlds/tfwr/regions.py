@@ -21,7 +21,7 @@ def create_and_connect_regions(world: TFWRWorld) -> None:
 
 def create_all_regions(world: TFWRWorld) -> None:
     # Create regions and add them to the world object here.
-    regions: list[Region] = [Region(region.name, world.player, world.multiworld) for region in ALL_REGION_DATA]
+    regions: list[Region] = [Region(region.name, world.player, world.multiworld) for region in ALL_REGION_DATA if not region.is_dlc and world.options.dlc.value == 0]
 
     # variable = Region("Name", world.player, world.multiworld)
 
