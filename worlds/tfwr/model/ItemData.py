@@ -44,6 +44,24 @@ class ItemNames(StrEnum):
     Unlock = "Unlock"
     PowerFlip = "PowerFlip"
     Teleport = "Teleport"
+    Mining = "Mining"
+    Coal = "Coal"
+    Rice = "Rice"
+    Iron = "Iron"
+    Jump = "Jump"
+    Bamboo = "Bamboo"
+    PetrifiedPumpkins = "Petrified Pumpkins"
+    SpecialSoils = "Special Soils"
+    Prospecting = "Prospecting"
+    Quartz = "Quartz"
+    TreasureMap = "Treasure Map"
+    ColorfulBlocks = "Colorful Blocks"
+    Pyramid = "Pyramid"
+    Mushrooms = "Mushrooms"
+    OreBoost = "Ore Boost"
+    Dynamite = "Dynamite"
+    ExplosiveDrill = "Explosive Drill"
+
 
     Rickroll = "Rick Roll Trap"
     FreeHay = "Free Hay"
@@ -57,3 +75,4 @@ class ItemData:
     classification: ItemClassification = ItemClassification.progression
     secondary_count: int = 0
     secondary_classification: ItemClassification = ItemClassification.filler
+    is_dlc: bool = False

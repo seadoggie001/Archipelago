@@ -129,63 +129,72 @@ ALL_REGION_DATA: list[RegionData] = [
     ),
     RegionData(
         name=RegionNames.Bamboo,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Rice,
+            ItemNames.Plant,
         ],
         resource=ResourceNames.Bamboo,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Rice,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Rice,
+            ItemNames.Plant,
         ],
         resource=ResourceNames.Rice,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Dynamite,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Dynamite,
         ],
         resource=ResourceNames.Dynamite,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Coal,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Coal,
         ],
         resource=ResourceNames.Coal,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Iron,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Iron,
         ],
         resource=ResourceNames.Iron,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Quartz,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Quartz,
         ],
         resource=ResourceNames.Quartz,
         is_dlc=True,
     ),
     RegionData(
         name=RegionNames.Mushroom,
-        parent=RegionNames.Crop,
+        parent=RegionNames.Block,
         requirements=[
-
+            ItemNames.Mining,
+            ItemNames.Mushrooms,
         ],
         resource=ResourceNames.Mushroom,
         is_dlc=True,
