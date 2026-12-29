@@ -196,7 +196,7 @@ def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld
     return rule
 
 
-def parse_requirements(requirements: list[Requirement | str | ItemNames] | None) -> Rule[TFWRWorld]:
+def parse_requirements(requirements: list[Requirement | RuleNames] | None) -> Rule[TFWRWorld]:
     """Converts a list of requirements into OptionBuilder-style rules"""
     rule: Rule[TFWRWorld] = True_()
     if requirements is None:
@@ -223,7 +223,7 @@ def parse_requirements(requirements: list[Requirement | str | ItemNames] | None)
                             | (CanReachLocation(find_location_by_id(12002)) & Has(ItemNames.Carrot.value, 2))
                             # Plant Trees
                             | CanReachLocation(find_location_by_id(12006))
-                            # Plant Carrots
+                            # Plant Cactus
                             | (CanReachLocation(find_location_by_id(12005)) & Has(ItemNames.Cactus.value, 2))
                             # Plant Pumpkins
                             | CanReachLocation(find_location_by_id(12003))
@@ -237,16 +237,12 @@ def parse_requirements(requirements: list[Requirement | str | ItemNames] | None)
                     rule &= Has(ItemNames.Carrot.value)
                 case _:
                     # throw some error
-                    raise ValueError(
-                        "Great job! You made a rule, but forgot to actually make the rule in rules.py")
-        # If it's an ItemName
-        elif isinstance(requirement, ItemNames):
-            rule &= Has(requirement.value)
+                    raise ValueError("Great job! You made a rule, but forgot to actually make the rule in rules.py")
         # If it's a requirement object
         elif isinstance(requirement, Requirement):
-            rule &= Has(requirement.name, count=requirement.count)
+            rule &= Has(requirement.name.value, count=requirement.count)
         else:
-            raise ValueError("I have no idea what this rule is. Found: {0}".format(requirement))
+            raise ValueError("I have no idea what this requirement is. Found: {0}".format(requirement))
     return rule
 
 

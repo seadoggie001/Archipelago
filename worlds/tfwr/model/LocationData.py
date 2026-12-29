@@ -4,7 +4,6 @@ from .RegionData import RegionNames
 from ..Data.ResourceNames import ResourceNames
 from .UnlockData import UnlockData
 from ..Data.RuleNames import RuleNames
-from ..Data.Item import ItemNames
 from ..model.Requirement import Requirement
 
 
@@ -44,7 +43,7 @@ class LocationData:
     description: str
     region: RegionNames
     '''Name of the region'''
-    requirements: list[Requirement | RuleNames | ItemNames] | None = None
+    requirements: list[Requirement | RuleNames] | None = None
     '''List of required items'''
     achievement: str | None = None
     '''Internal game achievement name'''

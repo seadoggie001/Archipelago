@@ -70,7 +70,7 @@ def add_requirements(loc: LocationData, x: int, y: int) -> LocationData:
     if x == 0 and y == 0:
         pass
     elif x == 0 and y < 3:
-        loc.requirements = [ItemNames.Expand]
+        loc.requirements = [Requirement(ItemNames.Expand)]
     elif x < 3 and y < 3:
         loc.requirements = [Requirement(ItemNames.Expand, 2)]
     elif x < 4 and y < 4:
@@ -131,7 +131,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Create an infinite loop",
         region=RegionNames.Start,
         achievement="INFINITE_LOOP",
-        requirements=[ItemNames.Loop],
+        requirements=[
+            Requirement(ItemNames.Loop)
+        ],
     ),
     LocationData(
         10002,
@@ -139,7 +141,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Expand the farm",
         region=RegionNames.Start,
         achievement="EXPAND",
-        requirements=[ItemNames.Expand]
+        requirements=[
+            Requirement(ItemNames.Expand)
+        ]
     ),
     LocationData(
         10003,
@@ -161,7 +165,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Pass a function to a function",
         region=RegionNames.Start,
         achievement="HIGHER_ORDER_PROGRAMMING",
-        requirements=[ItemNames.Functions]
+        requirements=[
+            Requirement(ItemNames.Functions)
+        ]
     ),
     LocationData(
         10006,
@@ -169,7 +175,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Make the entire farm have a water level > 0.5",
         region=RegionNames.Start,
         achievement="MUD_FARM",
-        requirements=[ItemNames.Watering, ItemNames.MoreDebug]
+        requirements=[
+            Requirement(ItemNames.Watering),
+            Requirement(ItemNames.MoreDebug),
+        ]
     ),
     LocationData(
         10007,
@@ -244,7 +253,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Have 32 drones at once",
         region=RegionNames.Drones,
         achievement="SWARM",
-        requirements=[Requirement(ItemNames.Megafarm, 5)],
+        requirements=[
+            Requirement(ItemNames.Megafarm, 5)
+        ],
     ),
     LocationData(
         10017,
@@ -252,7 +263,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Stack overflow. Not the website.",
         region=RegionNames.Start,
         achievement="STACK_OVERFLOW",
-        requirements=[ItemNames.Functions],
+        requirements=[
+            Requirement(ItemNames.Functions),
+        ],
     ),
     LocationData(
         10018,
@@ -260,7 +273,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Import a file from another file that imports from...",
         region=RegionNames.Start,
         achievement="CIRCULAR_IMPORT",
-        requirements=[ItemNames.Import],
+        requirements=[
+            Requirement(ItemNames.Import),
+        ],
     ),
     LocationData(
         10019,
@@ -298,7 +313,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         achievement="FASHION_SHOW",
         requirements=[
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Hats
+            Requirement(ItemNames.Hats),
         ],
     ),
     LocationData(
@@ -339,9 +354,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Flip,
         statistic=Statistic(ResourceNames.Flips, "1K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 2),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -351,9 +366,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Flip,
         statistic=Statistic(ResourceNames.Flips, "10K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 4),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -363,11 +378,11 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Flip,
         statistic=Statistic(ResourceNames.Flips, "100K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 5),
-            ItemNames.Functions,
-            ItemNames.PowerFlip,
-            ItemNames.Sunflowers,
+            Requirement(ItemNames.Functions),
+            Requirement(ItemNames.PowerFlip),
+            Requirement(ItemNames.Sunflowers),
         ],
     ),
     # endregion
@@ -385,7 +400,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a carrot",
         region=RegionNames.Crop,
         achievement="PLANT_CARROTS",
-        requirements=[ItemNames.Carrot, RuleNames.CanTill],
+        requirements=[
+            Requirement(ItemNames.Carrot),
+            RuleNames.CanTill
+        ],
     ),
     LocationData(
         12003,
@@ -393,7 +411,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a pumpkin",
         region=RegionNames.Crop,
         achievement="PLANT_PUMPKIN",
-        requirements=[ItemNames.Pumpkins, RuleNames.CanTill],
+        requirements=[
+            Requirement(ItemNames.Pumpkins),
+            RuleNames.CanTill
+        ],
     ),
     LocationData(
         12004,
@@ -401,7 +422,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a sunflower",
         region=RegionNames.Crop,
         achievement="PLANT_SUNFLOWER",
-        requirements=[ItemNames.Sunflowers, RuleNames.CanTill],
+        requirements=[
+            Requirement(ItemNames.Sunflowers),
+            RuleNames.CanTill
+        ],
     ),
     LocationData(
         12005,
@@ -409,7 +433,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a cactus",
         region=RegionNames.Crop,
         achievement="PLANT_CACTUS",
-        requirements=[ItemNames.Cactus, RuleNames.CanTill],
+        requirements=[
+            Requirement(ItemNames.Cactus),
+            RuleNames.CanTill
+        ],
     ),
     LocationData(
         12006,
@@ -417,7 +444,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a tree",
         region=RegionNames.Crop,
         achievement="PLANT_TREE",
-        requirements=[ItemNames.Trees],
+        requirements=[
+            Requirement(ItemNames.Trees)
+        ],
     ),
     # endregion
     # region 13Ks Hay
@@ -443,7 +472,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Hay, "1K"),
         requirements=[
             Requirement(ItemNames.Grass, 2),
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
         ],
     ),
     LocationData(
@@ -454,10 +483,10 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Hay, "10K"),
         requirements=[
             Requirement(ItemNames.Grass, 3),
-            ItemNames.Loop,
-            ItemNames.Megafarm,
-            ItemNames.Functions,
-            ItemNames.Expand,
+            Requirement(ItemNames.Loop),
+            Requirement(ItemNames.Megafarm),
+            Requirement(ItemNames.Functions),
+            Requirement(ItemNames.Expand),
         ],
     ),
     LocationData(
@@ -468,9 +497,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Hay, "100K"),
         requirements=[
             Requirement(ItemNames.Grass, 4),
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 2),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
             Requirement(ItemNames.Expand, 2),
         ],
     ),
@@ -482,9 +511,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Hay, "1M"),
         requirements=[
             Requirement(ItemNames.Grass, 6),
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
             Requirement(ItemNames.Expand, 3),
         ],
     ),
@@ -496,9 +525,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Hay, "10M"),
         requirements=[
             Requirement(ItemNames.Grass, 7),
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
             Requirement(ItemNames.Expand, 4),
         ],
     ),
@@ -509,8 +538,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Hay,
         statistic=Statistic(ResourceNames.Hay, "100M"),
         requirements=[
-            ItemNames.Functions,
-            ItemNames.Loop,
+            Requirement(ItemNames.Functions),
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Megafarm, 4),
             Requirement(ItemNames.Grass, 8),
             Requirement(ItemNames.Expand, 4),
@@ -544,7 +573,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         statistic=Statistic(ResourceNames.Carrot, "100"),
         requirements=[
             Requirement(ItemNames.Carrot, 2),
-            ItemNames.Expand,
+            Requirement(ItemNames.Expand),
         ]
     ),
     LocationData(
@@ -578,8 +607,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Carrot, 5),
             Requirement(ItemNames.Expand, 5),
-            ItemNames.Megafarm,
-            ItemNames.Functions,
+            Requirement(ItemNames.Megafarm),
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -592,7 +621,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Carrot, 6),
             Requirement(ItemNames.Expand, 6),
             Requirement(ItemNames.Megafarm, 2),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -605,7 +634,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Carrot, 7),
             Requirement(ItemNames.Expand, 7),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -618,7 +647,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Carrot, 8),
             Requirement(ItemNames.Expand, 8),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -631,7 +660,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Carrot, 10),
             Requirement(ItemNames.Expand, 9),
             Requirement(ItemNames.Megafarm, 5),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     # endregion
@@ -657,8 +686,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Wood,
         statistic=Statistic(ResourceNames.Wood, "1K"),
         requirements=[
-            ItemNames.Expand,
-            ItemNames.Trees
+            Requirement(ItemNames.Expand),
+            Requirement(ItemNames.Trees),
         ],
     ),
     LocationData(
@@ -671,7 +700,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 2),
             Requirement(ItemNames.Expand, 2),
             Requirement(ItemNames.Megafarm, 1),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -684,7 +713,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 3),
             Requirement(ItemNames.Expand, 3),
             Requirement(ItemNames.Megafarm, 2),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -697,7 +726,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 5),
             Requirement(ItemNames.Expand, 5),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -710,7 +739,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 6),
             Requirement(ItemNames.Expand, 6),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -723,7 +752,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 8),
             Requirement(ItemNames.Expand, 7),
             Requirement(ItemNames.Megafarm, 4),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -736,7 +765,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Trees, 10),
             Requirement(ItemNames.Expand, 9),
             Requirement(ItemNames.Megafarm, 5),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -775,7 +804,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 2),
             Requirement(ItemNames.Expand, 3),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -787,7 +816,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 3),
             Requirement(ItemNames.Expand, 3),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -799,7 +828,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 4),
             Requirement(ItemNames.Expand, 3),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -811,7 +840,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 5),
             Requirement(ItemNames.Expand, 3),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -823,7 +852,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 6),
             Requirement(ItemNames.Expand, 3),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -835,7 +864,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 7),
             Requirement(ItemNames.Expand, 4),
-            ItemNames.Drone_Speed,
+            Requirement(ItemNames.Drone_Speed),
         ],
     ),
     LocationData(
@@ -887,8 +916,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Expand, 4),
             Requirement(ItemNames.Drone_Speed, 2),
             Requirement(ItemNames.Megafarm, 2),
-            ItemNames.Megafarm,
-            ItemNames.Functions,
+            Requirement(ItemNames.Megafarm),
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -901,7 +930,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Expand, 5),
             Requirement(ItemNames.Drone_Speed, 3),
             Requirement(ItemNames.Megafarm, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -1003,8 +1032,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "1K"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
         ]
     ),
     LocationData(
@@ -1014,8 +1043,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "10K"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
         ]
     ),
     LocationData(
@@ -1025,8 +1054,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "100K"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
             Requirement(ItemNames.Mazes, 2),
         ]
     ),
@@ -1037,8 +1066,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "1M"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
             Requirement(ItemNames.Mazes, 3),
         ]
     ),
@@ -1049,8 +1078,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "10M"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
             Requirement(ItemNames.Mazes, 4),
         ]
     ),
@@ -1061,8 +1090,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Maze,
         statistic=Statistic(ResourceNames.Gold, "100M"),
         requirements=[
-            ItemNames.Senses,
-            ItemNames.Operators,
+            Requirement(ItemNames.Senses),
+            Requirement(ItemNames.Operators),
             Requirement(ItemNames.Mazes, 5),
         ]
     ),
@@ -1093,7 +1122,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "100"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
         ]
     ),
     LocationData(
@@ -1103,7 +1132,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "1K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Expand, 3),
         ]
     ),
@@ -1114,7 +1143,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "10K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 2),
             Requirement(ItemNames.Expand, 4),
         ],
@@ -1126,7 +1155,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "100K"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 3),
             Requirement(ItemNames.Expand, 5),
         ],
@@ -1138,7 +1167,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "1M"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 4),
             Requirement(ItemNames.Expand, 6),
         ],
@@ -1150,7 +1179,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "10M"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 4),
             Requirement(ItemNames.Expand, 7),
         ],
@@ -1162,7 +1191,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         statistic=Statistic(ResourceNames.Bone, "100M"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 5),
             Requirement(ItemNames.Expand, 8),
         ],
@@ -1174,7 +1203,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Dinos,
         timed=TimedStatistic(ResourceNames.Bone, "1M", "1m"),
         requirements=[
-            ItemNames.Loop,
+            Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 5),
             RuleNames.MaxedOutFarm,
         ]
@@ -1209,8 +1238,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.WeirdSubstance,
         statistic=Statistic(ResourceNames.Weird_Substance, "1K"),
         requirements=[
-            ItemNames.Megafarm,
-            ItemNames.Functions,
+            Requirement(ItemNames.Megafarm),
+            Requirement(ItemNames.Functions),
             Requirement(ItemNames.Fertilizer, 2),
         ],
     ),
@@ -1224,7 +1253,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Megafarm, 2),
             Requirement(ItemNames.Expand, 2),
             Requirement(ItemNames.Fertilizer, 2),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     LocationData(
@@ -1237,7 +1266,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Megafarm, 3),
             Requirement(ItemNames.Expand, 3),
             Requirement(ItemNames.Fertilizer, 3),
-            ItemNames.Functions,
+            Requirement(ItemNames.Functions),
         ],
     ),
     # endregion
@@ -1247,41 +1276,6 @@ ALL_LOCATION_DATA: list[LocationData] = [
     # region 25Ks Unlock Shop
 
     *add_all_shops(),
-
-    # *add_shops(25000, UnlockNames.Loops),
-    # *add_shops(25001, UnlockNames.Hats),
-    # *add_shops(25002, UnlockNames.Speed, 5),
-    # *add_shops(25007, UnlockNames.Grass, 10),
-    # *add_shops(25017, UnlockNames.Expand, 9),
-    # *add_shops(25026, UnlockNames.Plant),
-    # *add_shops(25027, UnlockNames.Carrots, 10),
-    # *add_shops(25037, UnlockNames.Teleport),
-    # *add_shops(25038, UnlockNames.Debug),
-    # *add_shops(25039, UnlockNames.Operators),
-    # *add_shops(25040, UnlockNames.Watering, 9),
-    # *add_shops(25049, UnlockNames.Trees, 10),
-    # *add_shops(25059, UnlockNames.Debug2),
-    # *add_shops(25060, UnlockNames.Timing),
-    # *add_shops(25061, UnlockNames.Fertilizer, 4),
-    # *add_shops(25065, UnlockNames.Sunflowers),
-    # *add_shops(25066, UnlockNames.Pumpkins, 10),
-    # *add_shops(25076, UnlockNames.Simulation),
-    # *add_shops(25077, UnlockNames.Lists),
-    # *add_shops(25078, UnlockNames.Functions),
-    # *add_shops(25079, UnlockNames.Mazes, 6),
-    # *add_shops(25085, UnlockNames.PowerFlip),
-    # *add_shops(25086, UnlockNames.Cactus, 6),
-    # *add_shops(25092, UnlockNames.Polyculture, 5),
-    # *add_shops(25097, UnlockNames.Leaderboard),
-    # *add_shops(25098, UnlockNames.Dictionaries),
-    # *add_shops(25099, UnlockNames.Import),
-    # *add_shops(25100, UnlockNames.Utilities),
-    # *add_shops(25101, UnlockNames.TopHat),
-    # *add_shops(25102, UnlockNames.Megafarm, 5),
-    # *add_shops(25107, UnlockNames.Dinosaurs, 6),
-    # *add_shops(25113, UnlockNames.Costs),
-    # *add_shops(25114, UnlockNames.TheFarmersRemains),
-    # *add_shops(25115, UnlockNames.AutoUnlock),
 
     # endregion
     # region 26Ks Bamboo
