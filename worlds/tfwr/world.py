@@ -52,7 +52,7 @@ class TFWRWorld(World):
         return items.get_random_filler_item_name(self)
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        # If you need access to the player's chosen options on the client side, there is a helper for that.
+        # Load selected options into the slot data
         slot_data = self.options.as_dict(
             "goal",
             "crop_cost",
@@ -83,7 +83,10 @@ class TFWRWorld(World):
     def randomize_crop_cost(self):
 
         # The result of any starting crop can be used in a cost
-        allowed_costs: list[ResourceNames] = [p.result for p in copy.deepcopy(ALL_CROPS) if p.starting_crop and p.starting_crop]
+        allowed_costs: list[ResourceNames] = []
+        for p in copy.deepcopy(ALL_CROPS):
+            if p.starting_crop and p.result is not None:
+                allowed_costs.append(p.result)
 
         shuffled_crops: list[Crop] = []
         # Shuffle the order of crops by tier

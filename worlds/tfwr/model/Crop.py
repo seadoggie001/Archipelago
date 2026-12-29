@@ -4,6 +4,7 @@ from enum import StrEnum
 from ..Data.ResourceNames import ResourceNames
 from ..Data.Item import ItemNames
 
+
 class CropNames(StrEnum):
     Hay = "Hay"
     Bush = "Bush"
@@ -24,6 +25,7 @@ class CropNames(StrEnum):
     Block = "block"
     Mushroom = "mushroom"
     Dynamite = "dynamite"
+
 
 @dataclasses.dataclass
 class Crop:

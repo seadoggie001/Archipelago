@@ -33,11 +33,10 @@ def create_all_locations(world: TFWRWorld) -> None:
 
 def create_achieve_locations(world: TFWRWorld) -> None:
     # For each region
-    regionName: str
     for regionData in ALL_REGION_DATA:
-        if regionData.is_dlc and world.options.dlc.value == 0:
+        if regionData.is_dlc and not world.using_dlc():
             continue
-        region: Region = world.get_region(regionData.name)
+        region: Region = world.get_region(regionData.name.value)
         # Get all locations with a matching region
         locations = get_location_names_with_ids(
             [location.name for location in ALL_LOCATIONS if location.region == regionData.name and valid_options(world.options, location.option)]
