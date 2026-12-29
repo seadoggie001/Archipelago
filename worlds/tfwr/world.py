@@ -10,7 +10,7 @@ from . import items, locations, options, regions, rules, web_world
 from .Data.Crops import ALL_CROPS
 from .Data.Region import RegionNames
 from .Data.ResourceNames import ResourceNames
-from .model.Crop import Crop
+from .model.Crop import Crop, CropNames
 
 
 class TFWRWorld(World):
@@ -117,3 +117,12 @@ class TFWRWorld(World):
                 # This item can be used as an ingredient now
                 allowed_costs.append(crop.result)
         return shuffled_crops
+
+    def cost_of_crop(self, name: CropNames) -> list[ResourceNames]:
+        try:
+            return next((p.cost for p in self.crop_costs if p.name == name))
+        except Exception:
+            raise ValueError("cost_of_crop: Failed to locate crop with name of " + name)
+
+    def using_dlc(self) -> bool:
+        return self.options.dlc.value == 1

@@ -161,3 +161,10 @@ ALL_CROPS: list[Crop] = [
     ),
     # endregion DLC
 ]
+
+
+def crop_for_resource(resource: ResourceNames) -> Crop:
+    try:
+        return next((crop for crop in ALL_CROPS if crop.result == resource))
+    except Exception:
+        raise ValueError("crop_for_resource: Failed to locate crop producing resource: " + resource.value)

@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING
 
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, Rule, True_, HasAny, CanReachLocation, CanReachRegion
-from .Data.Crops import ALL_CROPS
+from .Data.Crops import ALL_CROPS, crop_for_resource
 from .Data.Item import ItemNames
 from .Data.Location import ALL_LOCATION_DATA
 from .Data.Region import ALL_REGION_DATA, RegionNames
 from .Data.ResourceNames import ResourceNames
 from .Data.RuleNames import RuleNames
-from .model.Crop import CropNames, Crop
+from .model.Crop import Crop
 from .model.LocationData import LocationData
 from .model.RegionData import RegionData
 from .model.Requirement import Requirement
@@ -35,7 +35,7 @@ def set_all_entrance_rules(world: TFWRWorld) -> None:
     for regionData in ALL_REGION_DATA:
         entrance_names = []
 
-        if regionData.is_dlc and world.options.dlc.value == 0:
+        if regionData.is_dlc and not world.using_dlc():
             continue
         region = world.get_region(regionData.name)
         # if we're using crop randomization and this is a crop-region
@@ -69,7 +69,7 @@ def set_all_entrance_rules(world: TFWRWorld) -> None:
 
 def set_all_location_rules(world: TFWRWorld) -> None:
     for location_data in ALL_LOCATION_DATA:
-        if location_data.requirements is not None and valid_options(world.options, location_data.option):
+        if valid_options(world.options, location_data.option):
             location = world.get_location(location_data.name)
             world.set_rule(location, resolve_location_rules(world, location_data))
 
@@ -78,68 +78,51 @@ def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorl
     loc_rule = parse_requirements(loc.requirements)
     # If the location has a statistic
     if loc.statistic is not None:
-        cost: list[str] | None
-        # Get the cost of the crop
-        cost = next((p.cost for p in world.crop_costs if p.name.lower() == loc.statistic.key), None)
-        # If the crop has a cost
-        if cost is not None and len(cost) > 1:
-            # Ensure the cost of this location is also in logic.
-            # ie: It's impossible to purchase 1K carrots if you can't get 1K wood
-
-            # For each cost (some items cost multiple items)
-            for item_cost in cost:
-                # Find a matching location where the crop is the cost and the value matches
-                parent_loc = next((p for p in ALL_LOCATION_DATA if
-                                   p.statistic is not None
-                                   and p.statistic.key == item_cost
-                                   and p.statistic.value == loc.statistic.value),
-                                  None)
-                # If a location is found, add the reachability of it to the rule
-                if parent_loc is not None:
-                    loc_rule &= CanReachLocation(parent_loc.name)
-            # print(loc.name + "\t--\t" + loc_rule.resolve(world).explain_str())
-        # Lazily fix locations missing loop requirements
-        if parse_statistic(loc.statistic.value) > 100:
-            loc_rule &= Has(ItemNames.Loop.value)
-    elif loc.region == RegionNames.Crop.value and loc.achievement is not None:
+        # Turn the resource into a rule
+        loc_rule &= can_obtain_cost_of_producing_crop(world, loc.statistic.key, loc.statistic.num)
+    elif loc.region == RegionNames.Crop and loc.single_crop is not None:
         # get the related crop
-        crop = loc.achievement.replace("PLANT_", "").replace("CARROTS", "CARROT").lower()
+        crop_name = loc.single_crop
+        crop: Crop | None = next((crop for crop in ALL_CROPS if crop.name == crop_name), None)
+        if crop is None:
+            raise ValueError("Crop is missing from all crops: " + crop_name)
         # get the crop cost
-        try:
-            resource_cost: list[ResourceNames] = next((p.cost for p in world.crop_costs if p.name.lower() == crop))
-        except Exception as e:
-            print("Failed to locate crop with name of " + crop + " in the crop_costs")
-            raise
+        resource_cost: list[ResourceNames] = world.cost_of_crop(crop.name)
         # for each unique item that the crop costs
         for resource in list(dict.fromkeys(resource_cost)):
             # Find the item that unlocks this resource
-            item_name = next((crop.item for crop in world.crop_costs if crop.result == resource))
-            if item_name is not None:
+            resource_crop = crop_for_resource(resource)
+            if resource_crop.item is not None:
                 # Require the related item
-                loc_rule &= Has(item_name)
+                loc_rule &= Has(resource_crop.item.value)
     elif loc.region == RegionNames.UnlockShop.value:
         if loc.unlock is not None and loc.unlock.cost is not None:
             for cost in loc.unlock.cost:
-                crop_for_resource:Crop|None = next((crop for crop in ALL_CROPS if crop.result is not None and crop.result == cost.name), None)
-                if crop_for_resource is None:
-                    raise ValueError("Unexpected resource without a crop: " + cost.name.value)
-                loc_rule &= rule_from_cost(world, loc_rule, crop_for_resource.name, cost.count)
-        # Get location name without digits
-        name = loc.name.rstrip(digits)
-        # Get only the digits from the location name
-        unlock_num = loc.name.replace(name, "")
-        # Require previous shops to be purchased
-        for i in range(int(unlock_num)):
-            loc_rule &= CanReachLocation(name + str(i))
+                loc_rule &= can_obtain_resources([cost.name], cost.count)
+        loc_rule &= shops_require_previous_shops(loc)
     return loc_rule
 
 
-def rule_from_cost(world: TFWRWorld, loc_rule:Rule[TFWRWorld], crop:CropNames, count:int) -> Rule[TFWRWorld]:
-    cost: list[str] | None
+def can_obtain_cost_of_producing_crop(world: TFWRWorld, resource: ResourceNames, count: int) -> Rule[TFWRWorld]:
+    """Creates a rule that explains what is required to obtain {count} copies of {resource} by checking the related crop and costs"""
+
+    loc_rule: Rule[TFWRWorld] = True_()
+    if resource == ResourceNames.Flips:
+        # Flips are free
+        return loc_rule
+    producing_crop = next((crop for crop in ALL_CROPS if crop.result is not None and crop.result == resource), None)
+    if producing_crop is None:
+        raise ValueError("Unexpected resource without a crop: " + resource.value)
     # Get the cost of the crop
-    cost = next((p.cost for p in world.crop_costs if p.name.lower() == crop.value), None)
-    # If the crop has a cost
-    if cost is not None and len(cost) > 1:
+    cost: list[ResourceNames] | None = next((p.cost for p in world.crop_costs if p.name == producing_crop.name), None)
+    if cost is not None:
+        loc_rule &= can_obtain_resources(cost, count)
+    return loc_rule
+
+
+def can_obtain_resources(cost: list[ResourceNames], count: int) -> Rule[TFWRWorld]:
+    loc_rule: Rule[TFWRWorld] = True_()
+    if cost is not None and len(cost) > 0:
         # Ensure the cost of this location is also in logic.
         # ie: It's impossible to purchase 1K carrots if you can't get 1K wood
 
@@ -147,7 +130,7 @@ def rule_from_cost(world: TFWRWorld, loc_rule:Rule[TFWRWorld], crop:CropNames, c
         for item_cost in cost:
             # Find a matching location where the crop is the cost and the value matches
             parent_loc = max((p for p in ALL_LOCATION_DATA if
-                               p.statistic is not None
+                              p.statistic is not None
                               and p.statistic.key == item_cost
                               and p.statistic.num <= count),
                              default=None,
@@ -158,6 +141,18 @@ def rule_from_cost(world: TFWRWorld, loc_rule:Rule[TFWRWorld], crop:CropNames, c
     # Lazily fix locations missing loop requirements
     if count > 100:
         loc_rule &= Has(ItemNames.Loop.value)
+    return loc_rule
+
+
+def shops_require_previous_shops(loc: LocationData):
+    loc_rule: Rule[TFWRWorld] = True_()
+    # Get location name without digits
+    name = loc.name.rstrip(digits)
+    # Get only the digits from the location name
+    unlock_num = loc.name.replace(name, "")
+    # Require previous shops to be purchased
+    for i in range(int(unlock_num)):
+        loc_rule &= CanReachLocation(name + str(i))
     return loc_rule
 
 

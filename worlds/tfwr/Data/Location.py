@@ -52,7 +52,7 @@ class UnlockNames:
 
 def add_grass_sanity() -> list[LocationData]:
     i: int = 23000
-    locs: list[LocationData] = []
+    locations: list[LocationData] = []
     for x in range(0, 32):
         for y in range(0, 32):
             loc = LocationData(
@@ -62,9 +62,9 @@ def add_grass_sanity() -> list[LocationData]:
                 region=RegionNames.Grass,
                 option=Options.GrassSanity,
             )
-            locs.append(add_requirements(loc, x, y))
+            locations.append(add_requirements(loc, x, y))
             i += 1
-    return locs
+    return locations
 
 
 def add_requirements(loc: LocationData, x: int, y: int) -> LocationData:
@@ -102,6 +102,7 @@ def add_all_shops() -> list[LocationData]:
             region=RegionNames.UnlockShop,
             requirements=[],
             unlock=unlock,
+            option=Options.DLC if unlock.is_dlc else None
         ))
         loc_id += 1
     return locations
