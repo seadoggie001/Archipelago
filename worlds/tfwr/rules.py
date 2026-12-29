@@ -146,35 +146,19 @@ def rule_from_cost(world: TFWRWorld, loc_rule:Rule[TFWRWorld], crop:CropNames, c
         # For each cost (some items cost multiple items)
         for item_cost in cost:
             # Find a matching location where the crop is the cost and the value matches
-            parent_loc = next((p for p in ALL_LOCATION_DATA if
+            parent_loc = max((p for p in ALL_LOCATION_DATA if
                                p.statistic is not None
-                               and crop.value == item_cost
-                               and parse_statistic(p.statistic.value) == count),
-                              None)
+                              and p.statistic.key == item_cost
+                              and p.statistic.num <= count),
+                             default=None,
+                             key=lambda p: p.statistic.num)
             # If a location is found, add the reachability of it to the rule
             if parent_loc is not None:
                 loc_rule &= CanReachLocation(parent_loc.name)
-        # print(loc.name + "\t--\t" + loc_rule.resolve(world).explain_str())
     # Lazily fix locations missing loop requirements
     if count > 100:
         loc_rule &= Has(ItemNames.Loop.value)
     return loc_rule
-
-
-def parse_statistic(num: str) -> int:
-    if num[-1].isalpha():
-        multiplier = num[-1]
-        value = int(num[:-1])
-        if multiplier == "K":
-            return value * 1000
-        elif multiplier == "M":
-            return value * 1000 * 1000
-        elif multiplier == "B":
-            return value * 1000 * 1000 * 1000
-        else:
-            raise ValueError("I don't know what this value is. " + num)
-    else:
-        return int(num)
 
 
 def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld]:

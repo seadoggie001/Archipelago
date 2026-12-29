@@ -1,5 +1,6 @@
 import dataclasses
 
+from .Crop import CropNames
 from .RegionData import RegionNames
 from ..Data.ResourceNames import ResourceNames
 from .UnlockData import UnlockData
@@ -55,3 +56,5 @@ class LocationData:
     '''An option that determines if this location is included'''
     unlock: UnlockData | None = None
     '''Unlock (shop) information'''
+    single_crop: CropNames | None = None
+    '''A single crop needed to complete this location. Used only in the Crop region.'''

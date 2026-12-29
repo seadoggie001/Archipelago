@@ -1,4 +1,5 @@
 from .Unlock import ALL_UNLOCKS
+from ..model.Crop import CropNames
 from ..model.Requirement import Requirement
 from ..model.LocationData import LocationData, Statistic, TimedStatistic
 from ..Data.Item import ItemNames
@@ -392,7 +393,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Bring Me a shrubbery!",
         description="Plant a bush",
         region=RegionNames.Crop,
-        achievement="PLANT_BUSH"
+        achievement="PLANT_BUSH",
+        single_crop=CropNames.Bush,
     ),
     LocationData(
         12002,
@@ -404,6 +406,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Carrot),
             RuleNames.CanTill
         ],
+        single_crop=CropNames.Carrot,
     ),
     LocationData(
         12003,
@@ -415,6 +418,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Pumpkins),
             RuleNames.CanTill
         ],
+        single_crop=CropNames.Pumpkin,
     ),
     LocationData(
         12004,
@@ -426,6 +430,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Sunflowers),
             RuleNames.CanTill
         ],
+        single_crop=CropNames.Sunflower,
     ),
     LocationData(
         12005,
@@ -437,6 +442,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
             Requirement(ItemNames.Cactus),
             RuleNames.CanTill
         ],
+        single_crop=CropNames.Cactus,
     ),
     LocationData(
         12006,
@@ -447,6 +453,18 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Trees)
         ],
+        single_crop=CropNames.Tree,
+    ),
+    LocationData(
+        12007,
+        name="Bamboo",
+        description="Plant a bamboo",
+        region=RegionNames.Crop,
+        achievement="PLANT_BAMBOO",
+        requirements=[
+            Requirement(ItemNames.Bamboo)
+        ],
+        single_crop=CropNames.Bamboo,
     ),
     # endregion
     # region 13Ks Hay
@@ -900,7 +918,6 @@ ALL_LOCATION_DATA: list[LocationData] = [
         name="Power Farmer",
         description="Farm 1K Power",
         region=RegionNames.Sunflower,
-        achievement="POWER_FARMER",
         statistic=Statistic(ResourceNames.Power, "1K"),
         requirements=[
             Requirement(ItemNames.Expand, 3),
