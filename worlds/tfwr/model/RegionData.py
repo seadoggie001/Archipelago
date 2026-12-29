@@ -3,7 +3,6 @@ from enum import StrEnum
 
 from ..Data.ResourceNames import ResourceNames
 from ..Data.RuleNames import RuleNames
-from ..Data.Item import ItemNames
 from .Requirement import Requirement
 
 class RegionNames(StrEnum):
@@ -36,7 +35,7 @@ class RegionNames(StrEnum):
 class RegionData:
     name: RegionNames
     parent: RegionNames | None = None
-    requirements: list[ItemNames | RuleNames | Requirement] | None = None
+    requirements: list[RuleNames | Requirement] | None = None
     '''A list of ItemNames, RuleNames, or Requirement objects'''
 
     resource: ResourceNames | None = None

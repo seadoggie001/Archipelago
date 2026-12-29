@@ -1,7 +1,9 @@
 import dataclasses
 
+from ..model.ItemData import ItemNames
+
 
 @dataclasses.dataclass
 class Requirement:
-    name: str
-    count: int
+    name: ItemNames
+    count: int = 1
