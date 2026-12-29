@@ -13,8 +13,26 @@ class TFWRTestBase(WorldTestBase):
     world: TFWRWorld
 
     def test_item_counts(self) -> None:
-        with self.subTest("Tests that there are items in the item pool"):
+        with self.subTest("Tests that there are filler items in the item pool"):
             self.assertGreaterEqual(len(self.get_items_by_name("Free Hay")), 0)
+
+        with self.subTest("Tests that item ids don't repeat"):
+            item_ids = [item.id for item in ALL_ITEM_DATA]
+            self.assertEqual(len(item_ids), len(set(item_ids)))
+
+        with self.subTest("Tests that all item names are in the item data"):
+            for item_name in ItemNames:
+                self.assertGreaterEqual(len([item for item in ALL_ITEM_DATA if item.name == item_name]), 1,
+                                        item_name + " must be in the item data")
+
+        with self.subTest("Tests that all items are in the item pool"):
+            item_names = [item.name for item in ALL_ITEM_DATA if item.classification != ItemClassification.trap]
+            for item_name in item_names:
+                try:
+                    self.get_item_by_name(item_name)
+                except:
+                    raise ValueError("Missing item: " + item_name)
+            self.assertEqual(len(set(self.get_items_by_name(item_names))), len(item_names))
 
     def test_too_many_items(self) -> None:
         with self.subTest("Too many items in the item pool"):
@@ -27,20 +45,6 @@ class TFWRTestBase(WorldTestBase):
             print("Locations: " + str(len(ALL_LOCATION_DATA)))
             print("items: " + str(count))
             self.assertGreaterEqual(len(ALL_LOCATION_DATA), count, "Too many items")
-        # This test doesn't work like I expected
-        # with self.subTest("Tests that all items are in the item pool"):
-        #     item_counts: list[Any] = []
-        #     for item_name in UPGRADE.ALL_UPGRADES:
-        #         print(item_name)
-        #         item = 0
-        #         try:
-        #             item = self.get_item_by_name(item_name)
-        #         except ValueError:
-        #             print(f"Item {item_name} is not in the item pool")
-        #
-        #         item_counts.append({item_name, item})
-        #     for item_count in item_counts:
-        #         self.assertGreaterEqual(item_count[1], 1, item_count[0])
 
     def test_access(self) -> None:
         with self.subTest("Tests that the Carrots is accessible"):

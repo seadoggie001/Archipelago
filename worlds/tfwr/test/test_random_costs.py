@@ -11,7 +11,7 @@ class TestRandomizedCropLogic(TFWRTestBase):
     def world_setup(self, seed:int|None = None) -> None:
         super().world_setup(self.seed)
 
-    seed = 49855163501941462640
+    seed = 49855163501941462641
     # Specify the seed to make crop costs deterministic for testing
 
     options = {
@@ -33,12 +33,12 @@ class TestRandomizedCropLogic(TFWRTestBase):
 
             self.assertTrue(hello_world.can_reach(self.multiworld.state))
 
-        with self.subTest("Tests that pumpkin requires carrot for tilling and bone for crop cost"):
-            self.assertAccessDependency(["Pumpkins"], [[
+        with self.subTest("Tests that cactus requires carrot for tilling and pumpkin for crop cost"):
+            self.assertAccessDependency(["Cactus"], [[
                 ItemNames.Carrot.value
             ]], only_check_listed=True)
-            self.assertAccessDependency(["Pumpkins"], [[
-                ItemNames.Trees.value
+            self.assertAccessDependency(["Cactus"], [[
+                ItemNames.Pumpkins.value
             ]], only_check_listed=True)
 
         with self.subTest("Tests that Sunflowers requires carrot"):
