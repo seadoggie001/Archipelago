@@ -3,26 +3,161 @@ from .Item import ItemNames
 from ..model.Crop import Crop, CropNames
 
 ALL_CROPS: list[Crop] = [
-    Crop(CropNames.Hay, 1, [], ResourceNames.Hay, starting_crop=True, randomized_cost=False),
-    Crop(CropNames.Bush, 1, [], ResourceNames.Wood, randomized_cost=False),
-    Crop(CropNames.InfectedBush, 0, [], ResourceNames.Weird_Substance, randomized_cost=False, used_for_cost=False),
-    Crop(CropNames.Tree, 1, [], ResourceNames.Wood, ItemNames.Trees),
-    Crop(CropNames.Carrot, 1, [ResourceNames.Wood, ResourceNames.Hay], ResourceNames.Carrot, ItemNames.Carrot),
-    Crop(CropNames.Pumpkin, 2, [ResourceNames.Carrot], ResourceNames.Pumpkin, ItemNames.Pumpkins),
-    Crop(CropNames.Sunflower, 0, [ResourceNames.Carrot], ResourceNames.Power, ItemNames.Sunflowers,
-         used_for_cost=False),
-    Crop(CropNames.Cactus, 4, [ResourceNames.Pumpkin], ResourceNames.Cactus, ItemNames.Cactus),
-    Crop(CropNames.Dinosaur, 2, [ResourceNames.Cactus], ResourceNames.Bone, ItemNames.Dinosaurs),
-    Crop(CropNames.Maze, 2, [ResourceNames.Weird_Substance], ResourceNames.Gold, ItemNames.Mazes, randomized_cost=False,
-         used_for_cost=False),
+    Crop(
+        name=CropNames.Hay,
+        tier=1,
+        cost=[],
+        result=ResourceNames.Hay,
+        starting_crop=True,
+        randomized_cost=False,
+    ),
+    Crop(
+        name=CropNames.Bush,
+        tier=1,
+        cost=[],
+        result=ResourceNames.Wood,
+        randomized_cost=False
+    ),
+    Crop(
+        name=CropNames.InfectedBush,
+        tier=0,
+        cost=[],
+        result=ResourceNames.Weird_Substance,
+        randomized_cost=False,
+        used_for_cost=False
+    ),
+    Crop(
+        name=CropNames.Tree,
+        tier=1,
+        cost=[],
+        result=ResourceNames.Wood,
+        item=ItemNames.Trees
+    ),
+    Crop(
+        name=CropNames.Carrot,
+        tier=1,
+        cost=[ResourceNames.Wood, ResourceNames.Hay],
+        result=ResourceNames.Carrot,
+        item=ItemNames.Carrot,
+    ),
+    Crop(
+        name=CropNames.Pumpkin,
+        tier=2,
+        cost=[ResourceNames.Carrot],
+        result=ResourceNames.Pumpkin,
+        item=ItemNames.Pumpkins
+    ),
+    Crop(
+        name=CropNames.Sunflower,
+        tier=0,
+        cost=[ResourceNames.Carrot],
+        result=ResourceNames.Power,
+        item=ItemNames.Sunflowers,
+        used_for_cost=False
+    ),
+    Crop(
+        name=CropNames.Cactus,
+        tier=4,
+        cost=[ResourceNames.Pumpkin],
+        result=ResourceNames.Cactus,
+        item=ItemNames.Cactus
+    ),
+    Crop(
+        name=CropNames.Dinosaur,
+        tier=2,
+        cost=[ResourceNames.Cactus],
+        result=ResourceNames.Bone,
+        item=ItemNames.Dinosaurs
+    ),
+    Crop(
+        name=CropNames.Maze,
+        tier=2,
+        cost=[ResourceNames.Weird_Substance],
+        result=ResourceNames.Gold,
+        item=ItemNames.Mazes,
+        randomized_cost=False,
+        used_for_cost=False
+    ),
 
-    # -- DLC -- #
-    Crop(CropNames.Rice, 3, [], ResourceNames.Rice, ItemNames.Rice, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Bamboo, 1, [], ResourceNames.Bamboo, ItemNames.Bamboo, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Coal, 4, [], ResourceNames.Coal, ItemNames.Coal, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Iron, 4, [], ResourceNames.Iron, ItemNames.Iron, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Quartz, 4, [], ResourceNames.Quartz, ItemNames.Quartz, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Block, 4, [], ResourceNames.Block, ItemNames.Mining, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Mushroom, 4, [], ResourceNames.Mushroom, ItemNames.Mushrooms, randomized_cost=False, used_for_cost=False, is_dlc=True),
-    Crop(CropNames.Dynamite, 3, [], ResourceNames.Dynamite, ItemNames.Dynamite, randomized_cost=False, used_for_cost=False, is_dlc=True),
+    # region DLC
+    Crop(
+        name=CropNames.Rice,
+        tier=3,
+        cost=[],
+        result=ResourceNames.Rice,
+        item=ItemNames.Rice,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Bamboo,
+        tier=1,
+        cost=[ResourceNames.Rice],
+        result=ResourceNames.Bamboo,
+        item=ItemNames.Bamboo,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True),
+    Crop(
+        name=CropNames.Coal,
+        tier=4,
+        cost=[],
+        result=ResourceNames.Coal,
+        item=ItemNames.Coal,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Iron,
+        tier=4,
+        cost=[],
+        result=ResourceNames.Iron,
+        item=ItemNames.Iron,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Quartz,
+        tier=4,
+        cost=[],
+        result=ResourceNames.Quartz,
+        item=ItemNames.Quartz,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Block,
+        tier=4,
+        cost=[],
+        result=ResourceNames.Block,
+        item=ItemNames.Mining,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Mushroom,
+        tier=4,
+        cost=[],
+        result=ResourceNames.Mushroom,
+        item=ItemNames.Mushrooms,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    Crop(
+        name=CropNames.Dynamite,
+        tier=3,
+        cost=[],
+        result=ResourceNames.Dynamite,
+        item=ItemNames.Dynamite,
+        randomized_cost=False,
+        used_for_cost=False,
+        is_dlc=True
+    ),
+    # endregion DLC
 ]
