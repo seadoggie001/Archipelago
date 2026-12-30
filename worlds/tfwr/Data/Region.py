@@ -34,17 +34,17 @@ ALL_REGION_DATA: list[RegionData] = [
         parent=RegionNames.Crop,
         requirements=[
             Requirement(ItemNames.Carrot),
-            RuleNames.CanTill,
         ],
+        rules=[RuleNames.CanTill, ],
         resource=ResourceNames.Carrot,
     ),
     RegionData(
         name=RegionNames.WeirdSubstance,
         parent=RegionNames.Crop,
         requirements=[
-            RuleNames.CropsThatCanProduceWeirdSubstance,
             Requirement(ItemNames.Fertilizer),
         ],
+        rules=[RuleNames.CropsThatCanProduceWeirdSubstance, ],
     ),
     RegionData(
         name=RegionNames.Maze,
@@ -65,8 +65,8 @@ ALL_REGION_DATA: list[RegionData] = [
             Requirement(ItemNames.Variables),
             Requirement(ItemNames.Sunflowers),
             Requirement(ItemNames.Operators),
-            RuleNames.CanTill,
         ],
+        rules=[RuleNames.CanTill, ],
         resource=ResourceNames.Power,
     ),
     RegionData(
@@ -77,8 +77,8 @@ ALL_REGION_DATA: list[RegionData] = [
             Requirement(ItemNames.Loop),
             Requirement(ItemNames.Pumpkins),
             Requirement(ItemNames.Variables),
-            RuleNames.CanTill,
         ],
+        rules=[RuleNames.CanTill, ],
         resource=ResourceNames.Pumpkin,
     ),
     RegionData(
@@ -89,8 +89,8 @@ ALL_REGION_DATA: list[RegionData] = [
             Requirement(ItemNames.Cactus),
             Requirement(ItemNames.Operators),
             Requirement(ItemNames.Variables),
-            RuleNames.CanTill,
         ],
+        rules=[RuleNames.CanTill, ],
         resource=ResourceNames.Cactus,
     ),
     RegionData(

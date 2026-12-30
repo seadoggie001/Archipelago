@@ -202,7 +202,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Wear a hat",
         region=RegionNames.Start,
         achievement="EQUIP_A_NEW_HAT",
-        requirements=[RuleNames.AnyHatItems],
+        rules=[RuleNames.AnyHatItems],
     ),
     LocationData(
         10010,
@@ -224,9 +224,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Reach the maximum farm size",
         region=RegionNames.Start,
         achievement="BIG_FARM",
-        requirements=[
-            RuleNames.ReallyBigFarm
-        ],
+        rules=[RuleNames.ReallyBigFarm],
     ),
     LocationData(
         10013,
@@ -285,7 +283,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Harvest a 32x32 pumpkin",
         region=RegionNames.Pumpkins,
         achievement="GIANT_PUMPKIN",
-        requirements=[RuleNames.ReallyBigFarm],
+        rules=[RuleNames.ReallyBigFarm],
     ),
     LocationData(
         10020,
@@ -403,10 +401,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a carrot",
         region=RegionNames.Crop,
         achievement="PLANT_CARROTS",
-        requirements=[
-            Requirement(ItemNames.Carrot),
-            RuleNames.CanTill
-        ],
+        requirements=[Requirement(ItemNames.Carrot), ],
+        rules=[RuleNames.CanTill],
         single_crop=CropNames.Carrot,
     ),
     LocationData(
@@ -415,10 +411,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a pumpkin",
         region=RegionNames.Crop,
         achievement="PLANT_PUMPKIN",
-        requirements=[
-            Requirement(ItemNames.Pumpkins),
-            RuleNames.CanTill
-        ],
+        requirements=[Requirement(ItemNames.Pumpkins), ],
+        rules=[RuleNames.CanTill],
         single_crop=CropNames.Pumpkin,
     ),
     LocationData(
@@ -427,10 +421,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a sunflower",
         region=RegionNames.Crop,
         achievement="PLANT_SUNFLOWER",
-        requirements=[
-            Requirement(ItemNames.Sunflowers),
-            RuleNames.CanTill
-        ],
+        requirements=[Requirement(ItemNames.Sunflowers), ],
+        rules=[RuleNames.CanTill],
         single_crop=CropNames.Sunflower,
     ),
     LocationData(
@@ -439,10 +431,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Plant a cactus",
         region=RegionNames.Crop,
         achievement="PLANT_CACTUS",
-        requirements=[
-            Requirement(ItemNames.Cactus),
-            RuleNames.CanTill
-        ],
+        requirements=[Requirement(ItemNames.Cactus), ],
+        rules=[RuleNames.CanTill],
         single_crop=CropNames.Cactus,
     ),
     LocationData(
@@ -571,9 +561,9 @@ ALL_LOCATION_DATA: list[LocationData] = [
         region=RegionNames.Hay,
         statistic=Statistic(ResourceNames.Hay, "1B"),
         requirements=[
-            RuleNames.MaxedOutFarm,
             Requirement(ItemNames.Grass, 10),
         ],
+        rules=[RuleNames.MaxedOutFarm],
     ),
     # endregion
     # region 15Ks Carrot
@@ -793,10 +783,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Farm 1B wood in 1 minute",
         region=RegionNames.Wood,
         timed=TimedStatistic(ResourceNames.Wood, "1B", "1m"),
-        requirements=[
-            Requirement(ItemNames.Trees, 10),
-            RuleNames.MaxedOutFarm
-        ]
+        requirements=[Requirement(ItemNames.Trees, 10), ],
+        rules=[RuleNames.MaxedOutFarm],
     ),
     # endregion
     # region 17Ks Pumpkin
@@ -895,8 +883,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Pumpkins, 10),
             Requirement(ItemNames.Expand, 4),
-            RuleNames.MaxedOutFarm,
-        ]
+        ],
+        rules=[RuleNames.MaxedOutFarm],
     ),
     # endregion
     # region 18Ks Power
@@ -957,9 +945,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Farm 12K power in 1 minute",
         region=RegionNames.Sunflower,
         timed=TimedStatistic(ResourceNames.Power, "12K", "1m"),
-        requirements=[
-            RuleNames.MaxedOutFarm,
-        ]
+        rules=[RuleNames.MaxedOutFarm, ],
     ),
     # endregion
     # region 19Ks Cacti
@@ -1023,9 +1009,7 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Farm 20M cacti in 1 minute",
         region=RegionNames.Cactus,
         timed=TimedStatistic(ResourceNames.Cactus, "20M", "1m"),
-        requirements=[
-            RuleNames.MaxedOutFarm
-        ]
+        rules=[RuleNames.MaxedOutFarm, ],
     ),
     # endregion
     # region 20Ks Gold
@@ -1119,10 +1103,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         description="Farm 2M gold in 1 minute",
         region=RegionNames.Maze,
         timed=TimedStatistic(ResourceNames.Gold, "2M", "1m"),
-        requirements=[
-            Requirement(ItemNames.Mazes, 5),
-            RuleNames.MaxedOutFarm,
-        ]
+        requirements=[Requirement(ItemNames.Mazes, 5), ],
+        rules=[RuleNames.MaxedOutFarm, ],
     ),
     # endregion
     # region 21Ks Bones
@@ -1223,8 +1205,8 @@ ALL_LOCATION_DATA: list[LocationData] = [
         requirements=[
             Requirement(ItemNames.Loop),
             Requirement(ItemNames.Dinosaurs, 5),
-            RuleNames.MaxedOutFarm,
-        ]
+        ],
+        rules=[RuleNames.MaxedOutFarm, ],
     ),
     # endregion
     # region 22Ks Weird Substance

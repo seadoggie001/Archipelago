@@ -35,8 +35,11 @@ class RegionNames(StrEnum):
 class RegionData:
     name: RegionNames
     parent: RegionNames | None = None
-    requirements: list[RuleNames | Requirement] | None = None
-    '''A list of ItemNames, RuleNames, or Requirement objects'''
+    requirements: list[Requirement] | None = None
+    '''A list of Requirement'''
+
+    rules: list[RuleNames] | None = None
+    '''A list of Rules'''
 
     resource: ResourceNames | None = None
     '''Resource produced by this region'''

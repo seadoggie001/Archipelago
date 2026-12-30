@@ -11,7 +11,7 @@ from .Data.Location import ALL_LOCATION_DATA
 from .Data.Region import ALL_REGION_DATA, RegionNames
 from .Data.ResourceNames import ResourceNames
 from .Data.RuleNames import RuleNames
-from .model.Crop import Crop
+from .model.Crop import Crop, CropNames
 from .model.LocationData import LocationData
 from .model.RegionData import RegionData
 from .model.Requirement import Requirement
@@ -75,7 +75,7 @@ def set_all_location_rules(world: TFWRWorld) -> None:
 
 
 def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorld]:
-    loc_rule = parse_requirements(loc.requirements)
+    loc_rule = build_base_rule(loc.requirements, loc.rules)
     # If the location has a statistic
     if loc.statistic is not None:
         # Turn the resource into a rule
@@ -95,7 +95,7 @@ def resolve_location_rules(world: TFWRWorld, loc: LocationData) -> Rule[TFWRWorl
             if resource_crop.item is not None:
                 # Require the related item
                 loc_rule &= Has(resource_crop.item.value)
-    elif loc.region == RegionNames.UnlockShop.value:
+    elif loc.region == RegionNames.UnlockShop:
         if loc.unlock is not None and loc.unlock.cost is not None:
             for cost in loc.unlock.cost:
                 loc_rule &= can_obtain_resources([cost.name], cost.count)
@@ -157,7 +157,7 @@ def shops_require_previous_shops(loc: LocationData):
 
 
 def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld]:
-    rule = parse_requirements(region.requirements)
+    rule = build_base_rule(region.requirements, region.rules)
     # If this region is for a crop (ie: it produces a resource)
     if region.resource is not None:
         # Find the related crop cost
@@ -175,37 +175,39 @@ def resolve_region_rules(world: TFWRWorld, region: RegionData) -> Rule[TFWRWorld
     return rule
 
 
-def parse_requirements(requirements: list[Requirement | RuleNames] | None) -> Rule[TFWRWorld]:
-    """Converts a list of requirements into OptionBuilder-style rules"""
+def build_base_rule(requirements: list[Requirement] | None, rule_names: list[RuleNames] | None) -> Rule[TFWRWorld]:
+    """Converts a list of required items (Requirements) and combinations of items (RuleNames) into RuleBuilder-style rules"""
     rule: Rule[TFWRWorld] = True_()
-    if requirements is None:
-        return rule
+    if requirements is not None:
+        for requirement in requirements:
+            rule &= Has(requirement.name.value, count=requirement.count)
 
-    for requirement in requirements:
-        if isinstance(requirement, RuleNames):
-            match requirement:
+    if rule_names is not None:
+        for rule_name in rule_names:
+            match rule_name:
                 case RuleNames.AnyHatItems:
                     rule &= HasAny(ItemNames.Hats.value, ItemNames.TopHat.value)
                 case RuleNames.ReallyBigFarm:
                     rule &= Has(ItemNames.Expand.value, 9)
                 case RuleNames.CropsThatCanProduceWeirdSubstance:
 
-                    def find_location_by_id(number):
-                        for loc in ALL_LOCATION_DATA:
-                            if loc.id == number:
-                                return loc.name
-                        raise ValueError("Unexpected Location ID not found in data: " + number)
+                    def plant_single_crop(crop_name: CropNames):
+                        try:
+                            return next((loc.name for loc in ALL_LOCATION_DATA if
+                                         loc.single_crop is not None and loc.single_crop == crop_name))
+                        except Exception:
+                            raise ValueError("Unexpected Location ID not found in data: " + crop_name)
 
                     rule &= (
                             Has(ItemNames.Grass.value, 2)
                             # Plant Carrots
-                            | (CanReachLocation(find_location_by_id(12002)) & Has(ItemNames.Carrot.value, 2))
+                            | (CanReachLocation(plant_single_crop(CropNames.Carrot)) & Has(ItemNames.Carrot.value, 2))
                             # Plant Trees
-                            | CanReachLocation(find_location_by_id(12006))
+                            | CanReachLocation(plant_single_crop(CropNames.Tree))
                             # Plant Cactus
-                            | (CanReachLocation(find_location_by_id(12005)) & Has(ItemNames.Cactus.value, 2))
+                            | (CanReachLocation(plant_single_crop(CropNames.Cactus)) & Has(ItemNames.Cactus.value, 2))
                             # Plant Pumpkins
-                            | CanReachLocation(find_location_by_id(12003))
+                            | CanReachLocation(plant_single_crop(CropNames.Pumpkin))
                     )
                 case RuleNames.MaxedOutFarm:
                     rule &= Has(ItemNames.Expand.value, 9)
@@ -217,11 +219,7 @@ def parse_requirements(requirements: list[Requirement | RuleNames] | None) -> Ru
                 case _:
                     # throw some error
                     raise ValueError("Great job! You made a rule, but forgot to actually make the rule in rules.py")
-        # If it's a requirement object
-        elif isinstance(requirement, Requirement):
-            rule &= Has(requirement.name.value, count=requirement.count)
-        else:
-            raise ValueError("I have no idea what this requirement is. Found: {0}".format(requirement))
+
     return rule
 
 

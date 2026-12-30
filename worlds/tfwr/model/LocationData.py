@@ -44,8 +44,10 @@ class LocationData:
     description: str
     region: RegionNames
     '''Name of the region'''
-    requirements: list[Requirement | RuleNames] | None = None
+    requirements: list[Requirement] | None = None
     '''List of required items'''
+    rules: list[RuleNames] | None = None
+    '''List of required rules'''
     achievement: str | None = None
     '''Internal game achievement name'''
     statistic: Statistic | None = None

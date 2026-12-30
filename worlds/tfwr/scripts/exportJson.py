@@ -19,32 +19,19 @@ class DataclassWithoutNoneJSONEncoder(json.JSONEncoder):
         return super().default(o)
 
 
-def dump_data(data, filename: str) -> None:
-    filepath = os.path.join(folder_path, filename)
-    with open(filepath, "w") as file:
-        json.dump(data, file, cls=DataclassWithoutNoneJSONEncoder)
-    print("Created: ", filepath)
-
-
-def normalize_requirements(things: list[LocationData | RegionData]) -> list[LocationData | RegionData]:
-    for thing in things:
-        if thing.requirements is None: continue
-        requirements: list[Requirement] = []
-        while len(thing.requirements) > 0:
-            req = thing.requirements.pop()
-            if isinstance(req, str):
-                req = Requirement(req, 1)
-            requirements.append(req)
-        thing.requirements = requirements
-    return things
-
-
 @dataclasses.dataclass
 class Data:
     locations: list[LocationData]
     regions: list[RegionData]
     items: list[ItemData]
     crops: list[Crop]
+
+
+def dump_data(data_to_dump: Data, filename: str) -> None:
+    filepath = os.path.join(folder_path, filename)
+    with open(filepath, "w") as file:
+        json.dump(data_to_dump, file, cls=DataclassWithoutNoneJSONEncoder)
+    print("Created: ", filepath)
 
 
 if __name__ == '__main__':
@@ -55,7 +42,6 @@ if __name__ == '__main__':
     print("Generating JSON output. . .")
     folder_path = os.path.join("worlds", "tfwr", "Data")
 
-    data = Data(normalize_requirements(ALL_LOCATION_DATA), normalize_requirements(ALL_REGION_DATA), ALL_ITEM_DATA,
-                ALL_CROPS)
+    data = Data(ALL_LOCATION_DATA, ALL_REGION_DATA, ALL_ITEM_DATA, ALL_CROPS)
 
     dump_data(data, "data.json")
